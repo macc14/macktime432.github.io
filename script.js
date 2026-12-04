@@ -73,6 +73,7 @@
   // ---- Lightbox ----
   // Every [data-gallery] container is its own set of photos. Each direct <figure>
   // is one item; a figure holding a carousel contributes one entry per slide.
+  // Containers that share a data-gallery name join into one set.
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
@@ -84,14 +85,16 @@
   let activeIndex = 0;
   let lastFocus = null;
 
-  function buildSet(gallery) {
+  function buildSet(containers) {
     const set = [];
     const starts = new Map();
-    gallery.querySelectorAll(':scope > figure').forEach((figure) => {
-      starts.set(figure, set.length);
-      const label = figure.querySelector('figcaption');
-      figure.querySelectorAll('img').forEach((img) => {
-        set.push({ src: img.currentSrc || img.src, alt: img.alt, label: label ? label.textContent : '' });
+    containers.forEach((gallery) => {
+      gallery.querySelectorAll(':scope > figure').forEach((figure) => {
+        starts.set(figure, set.length);
+        const label = figure.querySelector('figcaption');
+        figure.querySelectorAll('img').forEach((img) => {
+          set.push({ src: img.currentSrc || img.src, alt: img.alt, label: label ? label.textContent : '' });
+        });
       });
     });
     return { set, starts };
@@ -126,8 +129,15 @@
     showCurrent();
   }
 
+  const galleries = new Map();
   document.querySelectorAll('[data-gallery]').forEach((gallery) => {
-    const { set, starts } = buildSet(gallery);
+    const name = gallery.dataset.gallery;
+    if (!galleries.has(name)) galleries.set(name, []);
+    galleries.get(name).push(gallery);
+  });
+
+  galleries.forEach((containers) => {
+    const { set, starts } = buildSet(containers);
     starts.forEach((start, figure) => {
       figure.addEventListener('click', (e) => {
         if (e.target.closest('.carousel__btn, .carousel__dot')) return;
