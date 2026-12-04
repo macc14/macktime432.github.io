@@ -891,6 +891,7 @@ strong {
 }
 
 .sheet figcaption,
+.concept__shot figcaption,
 .photo-gallery__label {
   margin-top: 10px;
   font-family: var(--mono);
@@ -927,8 +928,42 @@ strong {
   transform: scale(1.03);
 }
 
-.project--gallery .project__info {
+.project--gallery .project__info,
+.project--concept .project__info {
   max-width: 60ch;
+}
+
+/* madebyrox concept shots, in justified rows: each shot grows in proportion to
+   its aspect ratio (--ar), so every image in a row lands at one height, uncropped */
+.project--concept .project__info {
+  margin-bottom: 28px;
+}
+
+.concept {
+  display: grid;
+  gap: 20px;
+}
+
+.concept__row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.concept__shot {
+  flex: var(--ar) 1 0;
+  min-width: 0;
+  cursor: zoom-in;
+}
+
+.concept__shot img {
+  width: 100%;
+  box-shadow: var(--shadow);
+  transition: transform 0.35s var(--ease);
+}
+
+.concept__shot:hover img {
+  transform: translateY(-3px);
 }
 
 /* carousel inside the gallery */
@@ -1336,6 +1371,35 @@ strong {
 
   .sheets--riso .sheet--square {
     grid-column: 1 / -1;
+  }
+
+  /* rows would shrink the shots too far, so they become one swipeable strip */
+  .concept {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 12px;
+  }
+
+  .concept__row {
+    display: contents;
+  }
+
+  .concept__shot {
+    flex: 0 0 auto;
+    width: min-content;
+    scroll-snap-align: start;
+  }
+
+  .concept__shot img {
+    width: auto;
+    max-width: none;
+    height: min(220px, 52vw);
+    box-shadow: none;
+    border: 1px solid var(--rule-soft);
   }
 
   .lightbox__nav {
