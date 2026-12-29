@@ -5,14 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mack Wozniak</title>
-  <meta name="description"
-    content="Mack Wozniak, a computer science + design student at UIC building software, interfaces, and the systems behind them.">
+  <meta name="description" content="Mack Wozniak, a computer science + design student at UIC building software, interfaces, and the systems behind them.">
   <meta property="og:title" content="Mack Wozniak">
-  <meta property="og:description"
-    content="Computer science + design student at UIC. Software engineering, UI/UX and product design, IT and systems.">
+  <meta property="og:description" content="Computer science + design student at UIC. Software engineering, UI/UX and product design, IT and systems.">
   <meta property="og:url" content="https://macc.lol/">
   <meta property="og:image" content="https://macc.lol/img/des255_riso_mid.jpg">
-  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // apply a saved theme before first paint so the page doesn't flash
     try {
@@ -20,790 +19,78 @@
       if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
     } catch (e) { }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261204">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230b0b14%22/><text x=%2250%22 y=%2272%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2265%22 text-anchor=%22middle%22 fill=%22%23ff6ec7%22>m.</text></svg>">
+  <script>
+    (function () {
+      // links to sections of the old one-page site
+      var moved = {"#projects":"/projects/","#about":"/about/","#education":"/about/#education","#skills":"/about/#skills","#experience":"/experience/","#hobbies":"/hobbies/"}[location.hash];
+      if (moved) return location.replace(moved);
+
+      var root = document.documentElement;
+      var visit = performance.getEntriesByType('navigation')[0];
+      var type = visit ? visit.type : 'navigate';
+      var fromThisSite = document.referrer.indexOf(location.origin + '/') === 0;
+      var arriving = type === 'reload' || (type === 'navigate' && !fromThisSite);
+      if (!arriving || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      root.dataset.intro = 'wait';
+      // never leave the page hidden if the main script fails to load
+      setTimeout(function () { if (root.dataset.intro === 'wait') delete root.dataset.intro; }, 4000);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=55899c24">
+  <!-- runs once the page is parsed, but before it is first drawn, so animations start from the right place -->
+  <script src="/script.js?v=01ff863e" defer blocking="render"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2230%22 fill=%22%23c4b2f8%22/><text x=%2250%22 y=%2270%22 font-family=%22Archivo,Helvetica,Arial,sans-serif%22 font-weight=%22bold%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22%23231a3d%22>m.</text></svg>">
 </head>
 
 <body>
-
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="#hero" class="nav__logo">MW<span class="accent">.</span></a>
-      <ul class="nav__links" id="navLinks">
-        <li><a href="#about" class="nav__link">About</a></li>
-        <li><a href="#experience" class="nav__link">Experience</a></li>
-        <li><a href="#education" class="nav__link">Education</a></li>
-        <li><a href="#skills" class="nav__link">Skills</a></li>
-        <li><a href="#projects" class="nav__link">Projects</a></li>
-        <li><a href="#hobbies" class="nav__link">Hobbies</a></li>
-        <li><a href="#contact" class="nav__link">Contact</a></li>
-      </ul>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
-        <span class="theme-toggle__dot" aria-hidden="true"></span>
-      </button>
-      <button class="nav__hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false"
-        aria-controls="navLinks">
-        <span></span><span></span>
-      </button>
-    </div>
+  <!-- Built from src/ by build.ts. Edit src/content.ts, not this file. -->
+  
+  <button class="icon-button theme rise" id="theme" type="button" aria-label="Switch theme">
+    <span class="when-light"><svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480.24-117.37q-152.23 0-257.55-105.2Q117.37-327.77 117.37-480q0-132.13 75.55-226.01 75.56-93.88 203.36-124.47 22.15-5.95 37.71-2.43 15.55 3.52 24.87 14.52 9.07 10.24 9.77 25.96.7 15.71-6.59 37.39-6.61 22.28-10.77 44.5-4.16 22.23-4.16 44.8 0 91.3 63.98 155.2 63.97 63.91 155.37 63.91 22.84 0 44.67-3.3 21.83-3.31 42.87-9.4 23.43-7.04 40.03-5.2 16.6 1.83 26.49 11.03 9.87 9.2 12.39 25.39 2.52 16.2-3.43 39.11-30.59 118.13-123.63 194.88-93.05 76.75-225.61 76.75Zm0-68.13q104.22 0 182.23-63.91 78.01-63.92 98.25-149.89-23.09 10.28-49.8 15.3-26.7 5.02-53.55 4.54-114.28-3.11-194.42-82.65-80.15-79.54-83.49-195.26 0-21.85 4.4-47.55 4.4-25.71 16.68-58.8-92.74 27.48-153.77 107.11-61.03 79.63-61.03 176.61 0 122.89 85.81 208.69 85.8 85.81 208.69 85.81Zm-6.39-289.11Z"/></svg></span><span class="when-dark"><svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M573.26-386.62q38.61-38.26 38.61-93.14 0-54.89-38.37-93.5-38.38-38.61-93.26-38.61-54.89 0-93.38 38.37-38.49 38.38-38.49 93.26 0 54.89 38.25 93.38 38.26 38.49 93.14 38.49 54.89 0 93.5-38.25ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-445.93q-14.42 0-24.24-9.88-9.83-9.87-9.83-24.37 0-14.49 9.83-24.19 9.82-9.7 24.24-9.7h100q14.42 0 24.24 9.88 9.83 9.87 9.83 24.37 0 14.49-9.83 24.19-9.82 9.7-24.24 9.7H70Zm720 0q-14.42 0-24.24-9.88-9.83-9.87-9.83-24.37 0-14.49 9.83-24.19 9.82-9.7 24.24-9.7h100q14.42 0 24.24 9.88 9.83 9.87 9.83 24.37 0 14.49-9.83 24.19-9.82 9.7-24.24 9.7H790ZM455.63-765.76q-9.7-9.82-9.7-24.24v-100q0-14.42 9.88-24.24 9.87-9.83 24.37-9.83 14.49 0 24.19 9.83 9.7 9.82 9.7 24.24v100q0 14.42-9.88 24.24-9.87 9.83-24.37 9.83-14.49 0-24.19-9.83Zm0 720q-9.7-9.82-9.7-24.24v-100q0-14.42 9.88-24.24 9.87-9.83 24.37-9.83 14.49 0 24.19 9.83 9.7 9.82 9.7 24.24v100q0 14.42-9.88 24.24-9.87 9.83-24.37 9.83-14.49 0-24.19-9.83Zm-218.5-629.13-57-56q-10.2-10.2-9.82-24.47.37-14.28 9.72-24.61 10.09-10.1 24.25-10.1 14.15 0 24.59 10.2l56.24 57q9.19 10.2 9.19 23.87 0 13.67-9.19 23.37-9.44 9.7-23.61 9.93-14.17.24-24.37-9.19Zm494 494.76-56.24-57q-9.19-10.2-9.19-24.13 0-13.92 9.69-23.61 9.7-10.2 23.49-10.2t23.99 10.2l57 55.76q10.2 10.2 9.82 24.47-.37 14.28-9.72 24.61-10.09 10.1-24.25 10.1-14.15 0-24.59-10.2Zm-56-494.76q-10.2-10.2-10.2-23.99t10.2-23.99l55.76-57q10.2-10.2 24.47-9.82 14.28.37 24.61 9.72 10.1 10.09 10.1 24.25 0 14.15-10.2 24.59l-57 56.24q-9.2 9.19-23.23 9.19-14.04 0-24.51-9.19Zm-495.1 494.86q-10.1-10.09-10.1-24.25 0-14.15 10.2-24.59l57-56.24q10-10.19 23.65-10.19 13.65 0 23.7 10.19 10.59 10.2 10.59 23.99t-10.2 23.99l-55.76 57q-10.2 10.2-24.47 9.82-14.28-.37-24.61-9.72ZM480-480Z"/></svg></span>
+  </button>
+  
+  <nav class="dock rise" aria-label="Main">
+    
+    <a href="/projects/">Projects</a><a href="/about/">About</a><a href="/experience/">Experience</a><a href="/hobbies/">Hobbies</a>
+    <a class="dock__contact" href="#contact">Contact</a>
   </nav>
 
   <main>
-
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
-      <div class="container hero__frame">
-        <span class="crop crop--tl" aria-hidden="true"></span><span class="crop crop--tr" aria-hidden="true"></span>
-        <span class="crop crop--bl" aria-hidden="true"></span><span class="crop crop--br" aria-hidden="true"></span>
-        <div class="hero__text">
-        <p class="hero__greeting">hi, i'm</p>
-        <h1 class="hero__name">mack!<span class="accent">.</span></h1>
-        <p class="hero__headline">Computer science + design student building software, interfaces, and the
-          systems behind them.</p>
-        <ul class="hero__tracks" aria-label="Areas I work in">
-          <li class="hero__track hero__track--circle">Software Engineering</li>
-          <li class="hero__track hero__track--square">UI/UX &amp; Product Design</li>
-          <li class="hero__track hero__track--triangle">IT &amp; Systems</li>
-        </ul>
-        <p class="hero__sub">uic, chicago, il. also a dj, filmmaker, and photographer.</p>
-        <div class="hero__cta">
-          <a href="#projects" class="btn btn--primary">see my work</a>
-          <a href="#contact" class="btn btn--outline">lets connect!</a>
-        </div>
-        </div>
-        <figure class="hero__print">
-          <img src="img/des255_riso_mid.jpg" alt="Risograph print of a bubble sort midway through, blue and pink circles on cream paper" width="850" height="1100">
-          <figcaption>bubble sort &#8594; riso, DES255</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about">
-      <div class="container section__layout">
-        <header class="section__head">
-        <h2 class="section__title">about me</h2>
-        </header>
-        <div class="section__body">
-        <div class="about__grid">
-          <div class="about__text">
-            <p>i'm a college junior at the <strong>University of Illinois Chicago</strong> passionate about technology,
-              design, and media creation,
-              combining my love for computer science and design to create meaningful
-              digital experiences.</p>
-            <p>Through roles in web design, tech support, radio blogging, and cultural organizations, I've built a
-              diverse
-              skillset spanning front-end development, creative media, and leadership. I'm a <strong>UIC Chancellor
-                Scholarship</strong> recipient and <strong>Honors College of Engineering</strong> member, always
-              looking
-              for ways to merge code with creativity. also, i made the dean's list for 2 different colleges in fall 2025!
-            </p>
-          </div>
-          <dl class="about__stats">
-            <div class="stat">
-              <dt class="stat__label">College GPA</dt>
-              <dd class="stat__number">3.8</dd>
-            </div>
-            <div class="stat">
-              <dt class="stat__label">Roles</dt>
-              <dd class="stat__number">5+</dd>
-            </div>
-            <div class="stat">
-              <dt class="stat__label">Years Web Dev</dt>
-              <dd class="stat__number">7+</dd>
-            </div>
-            <div class="stat">
-              <dt class="stat__label">CS + Design</dt>
-              <dd class="stat__number">BS</dd>
-            </div>
-          </dl>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section experience" id="experience">
-      <div class="container section__layout">
-        <header class="section__head">
-        <h2 class="section__title">experience</h2>
-        </header>
-        <div class="section__body">
-        <ol class="timeline">
-
-          <li class="timeline__item">
-            <span class="timeline__date">Jan 2026 - Present</span>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Historian</h3>
-              <p class="timeline__company">Filipinos in Alliance (FIA) at UIC, Chicago, IL</p>
-              <p class="timeline__desc">Photograph and film organization events; produce monthly video recaps and graphics for social media. Manage the FIArts creative subgroup and curate the organization's media archive.</p>
-            </div>
-          </li>
-
-          <li class="timeline__item">
-            <span class="timeline__date">May 2025 - Present</span>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Sales Advisor &amp; Technical Consultant</h3>
-              <p class="timeline__company">Best Buy, Norridge, IL</p>
-              <p class="timeline__desc">Translate customer needs into hardware recommendations, and diagnose and troubleshoot hardware and software issues.</p>
-            </div>
-          </li>
-
-          <li class="timeline__item">
-            <span class="timeline__date">Jan 2019 - Present</span>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Web Designer &amp; Independent IT Consultant</h3>
-              <p class="timeline__company">Self-Employed, Chicago, IL</p>
-              <p class="timeline__desc">Gather requirements from small-business clients and build responsive websites in HTML, CSS, JavaScript, jQuery, and WordPress. Migrated legacy sites to mobile-friendly versions; troubleshoot client networks and hardware.</p>
-            </div>
-          </li>
-
-          <li class="timeline__item">
-            <span class="timeline__date">Summer 2022 - Summer 2026</span>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Summer Tech Lead</h3>
-              <p class="timeline__company">Skokie School District 73.5, Skokie, IL</p>
-              <p class="timeline__desc">Led summer IT projects alongside district staff, configuring and deploying devices for students and faculty. Designed and rolled out an inventory tracking system to track and validate staff and student devices. Ran live-streaming for school board meetings; helped migrate the district to a cloud-based phone service.</p>
-            </div>
-          </li>
-
-          <li class="timeline__item">
-            <span class="timeline__date">Sep 2025 - Mar 2026</span>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Music Blogger</h3>
-              <p class="timeline__company">UIC Radio, Chicago, IL</p>
-              <p class="timeline__desc">Wrote weekly music features, album reviews, and artist spotlights.</p>
-            </div>
-          </li>
-
-        </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EDUCATION ============ -->
-    <section class="section education" id="education">
-      <div class="container section__layout">
-        <header class="section__head">
-        <h2 class="section__title">education</h2>
-        </header>
-        <div class="section__body">
-        <div class="edu__grid">
-
-          <article class="edu__item">
-            <h3 class="edu__school">University of Illinois Chicago</h3>
-            <p class="edu__degree">BS in Computer Science + Design<br>Minor in Business Administration</p>
-            <p class="edu__date">Aug 2025 - Dec 2028</p>
-            <p class="edu__detail">GPA: 3.8/4.00. Chancellor Scholarship, Honors College of Engineering, Dean's List
-              (Fall 2025).</p>
-            <p class="edu__detail">Relevant coursework: Data Structures, Object-Oriented Programming, Systems
-              Programming, Hardware-Software Integration.</p>
-            <ul class="tag-list">
-              <li class="tag">FIA</li>
-              <li class="tag">FIArts</li>
-              <li class="tag">VSA</li>
-              <li class="tag">UIC Radio</li>
-              <li class="tag">Couture Du Jour</li>
-              <li class="tag">Music Producers Collective</li>
-            </ul>
-          </article>
-
-          <article class="edu__item">
-            <h3 class="edu__school">Northside College Prep</h3>
-            <p class="edu__degree">High School Diploma</p>
-            <p class="edu__date">Sep 2021 - Jun 2025</p>
-            <p class="edu__detail">GPA: 4.85</p>
-            <ul class="tag-list">
-              <li class="tag">Film Club</li>
-              <li class="tag">Esports</li>
-              <li class="tag">CS Honor Society</li>
-              <li class="tag">Japanese Honor Society</li>
-              <li class="tag">Polish Club</li>
-            </ul>
-          </article>
-
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SKILLS ============ -->
-    <section class="section skills" id="skills">
-      <div class="container section__layout">
-        <header class="section__head">
-        <h2 class="section__title">skills</h2>
-        </header>
-        <div class="section__body">
-        <div class="skills__groups">
-
-          <div class="skills__group">
-            <h3 class="skills__group-title">Languages</h3>
-            <ul class="tag-list">
-              <li class="tag">C++</li>
-              <li class="tag">C</li>
-              <li class="tag">Python</li>
-              <li class="tag">Java</li>
-              <li class="tag">Swift</li>
-              <li class="tag">JavaScript</li>
-              <li class="tag">HTML/CSS</li>
-            </ul>
-          </div>
-
-          <div class="skills__group">
-            <h3 class="skills__group-title">Frameworks &amp; Libraries</h3>
-            <ul class="tag-list">
-              <li class="tag">SwiftUI</li>
-              <li class="tag">SwiftData</li>
-              <li class="tag">WidgetKit</li>
-              <li class="tag">Flask</li>
-              <li class="tag">Google Test (gTest)</li>
-              <li class="tag">jQuery</li>
-              <li class="tag">p5.js</li>
-            </ul>
-          </div>
-
-          <div class="skills__group">
-            <h3 class="skills__group-title">Web</h3>
-            <ul class="tag-list">
-              <li class="tag">Responsive Design</li>
-              <li class="tag">REST APIs</li>
-              <li class="tag">WordPress</li>
-              <li class="tag">Squarespace</li>
-              <li class="tag">Shopify</li>
-            </ul>
-          </div>
-
-          <div class="skills__group">
-            <h3 class="skills__group-title">Tools &amp; Systems</h3>
-            <ul class="tag-list">
-              <li class="tag">Linux</li>
-              <li class="tag">Git/GitHub</li>
-              <li class="tag">TrueNAS Scale</li>
-              <li class="tag">Nginx</li>
-              <li class="tag">Cloudflare</li>
-              <li class="tag">MQTT</li>
-              <li class="tag">ESP32 Microcontrollers</li>
-              <li class="tag">WLED</li>
-            </ul>
-          </div>
-
-          <div class="skills__group">
-            <h3 class="skills__group-title">Practices</h3>
-            <ul class="tag-list">
-              <li class="tag">Object-Oriented Programming</li>
-              <li class="tag">Unit Testing</li>
-              <li class="tag">Debugging</li>
-              <li class="tag">Troubleshooting</li>
-              <li class="tag">Technical Documentation</li>
-            </ul>
-          </div>
-
-          <div class="skills__group">
-            <h3 class="skills__group-title">Design</h3>
-            <ul class="tag-list">
-              <li class="tag">UI/UX Design</li>
-              <li class="tag">Graphic Design</li>
-              <li class="tag">Logo &amp; Brand Identity</li>
-              <li class="tag">Page Layout</li>
-              <li class="tag">Social Media Design</li>
-            </ul>
-          </div>
-
-          <div class="skills__group">
-            <h3 class="skills__group-title">Media</h3>
-            <ul class="tag-list">
-              <li class="tag">Photography</li>
-              <li class="tag">Videography</li>
-              <li class="tag">Video Editing</li>
-              <li class="tag">Animation</li>
-              <li class="tag">Photoshop</li>
-              <li class="tag">Premiere Pro</li>
-              <li class="tag">After Effects</li>
-              <li class="tag">Digital Asset Management</li>
-            </ul>
-          </div>
-
-          <div class="skills__group">
-            <h3 class="skills__group-title">Professional</h3>
-            <ul class="tag-list">
-              <li class="tag">Requirements Gathering</li>
-              <li class="tag">Project Planning</li>
-              <li class="tag">IT Support</li>
-              <li class="tag">Device Deployment</li>
-              <li class="tag">Customer Service</li>
-            </ul>
-          </div>
-
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="section projects" id="projects">
-      <div class="container section__layout">
-        <header class="section__head">
-        <h2 class="section__title">projects</h2>
-        <p class="section__intro">work i've done focusing on my future career path</p>
-        </header>
-        <div class="section__body">
-        <div class="projects__grid">
-
-          <article class="project project--wide project--encore">
-            <div class="project__screens">
-              <img src="img/encore_upcoming.jpg" alt="Encore upcoming view" loading="lazy" width="590" height="1200">
-              <img src="img/encore_past.jpg" alt="Encore past view" loading="lazy" width="590" height="1200">
-              <img src="img/encore_stats.jpg" alt="Encore stats view" loading="lazy" width="590" height="1200">
-              <img src="img/encore_detail.jpg" alt="Encore detail view" loading="lazy" width="599" height="1200">
-            </div>
-            <div class="project__info">
-              <h3 class="project__title">Encore (iOS App)</h3>
-              <p class="project__desc">Built a native iOS app in SwiftUI and SwiftData to log upcoming and past
-                concerts. Integrated the Bandsintown, Ticketmaster, and Setlist.fm REST APIs to autofill event details
-                and fetch setlists. Added WidgetKit home-screen countdowns and notification reminders; designed the
-                full UI and original logo.</p>
-              <ul class="tag-list">
-                <li class="tag">SwiftUI</li>
-                <li class="tag">SwiftData</li>
-                <li class="tag">WidgetKit</li>
-                <li class="tag">REST APIs</li>
-              </ul>
-              <a href="https://github.com/macc14/encore" target="_blank" rel="noopener" class="project__link">View
-                Repository <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-
-          <article class="project project--wide project--concept">
-            <div class="project__info">
-              <h3 class="project__title">madebyrox Shop Redesign (Figma)</h3>
-              <p class="project__desc">Redesigned the shop page from scratch for madebyrox, my friend Landon Roxas's
-                small-batch clothing brand from the Bay, as a side project outside of classes. Put sizes, fit notes,
-                and stock right on each product card, turned sold-out sizes into a text-me-when-it's-back signup, and
-                added a "look inside" section on how each piece is made. Designed for desktop and mobile, then wired
-                both into a clickable prototype.</p>
-              <ul class="tag-list">
-                <li class="tag">Figma</li>
-                <li class="tag">UI/UX</li>
-                <li class="tag">Prototyping</li>
-                <li class="tag">Responsive Design</li>
-                <li class="tag">E-Commerce</li>
-              </ul>
-            </div>
-            <div class="concept">
-              <div class="concept__row" data-gallery="madebyrox">
-                <figure class="concept__shot" style="--ar: 1.509">
-                  <img src="img/madebyrox_desktop_hero.jpg"
-                    alt="madebyrox desktop shop: shop the latest drop headline, film-strip photos of both pieces, and a join the text list bar above the nav"
-                    loading="lazy" width="1600" height="1060">
-                  <figcaption>desktop hero</figcaption>
-                </figure>
-                <figure class="concept__shot" style="--ar: 0.8">
-                  <img src="img/madebyrox_cover.jpg"
-                    alt="madebyrox shop redesign on desktop and mobile, side by side on a yellow background"
-                    loading="lazy" width="1000" height="1250">
-                  <figcaption>desktop + mobile</figcaption>
-                </figure>
-              </div>
-              <div class="concept__row" data-gallery="madebyrox">
-                <figure class="concept__shot" style="--ar: 1.234">
-                  <img src="img/madebyrox_shop_grid.jpg"
-                    alt="madebyrox product grid: product cards with size chips, fit notes, and add-to-bag buttons, next to a text-list signup card"
-                    loading="lazy" width="1600" height="1297">
-                  <figcaption>sizes and fit notes on every card</figcaption>
-                </figure>
-                <figure class="concept__shot" style="--ar: 1.509">
-                  <img src="img/madebyrox_restock.jpg"
-                    alt="madebyrox restock modal: size M is sold out, with a phone number field and a text me when it's back button"
-                    loading="lazy" width="1600" height="1060">
-                  <figcaption>sold-out size &#8594; restock text</figcaption>
-                </figure>
-              </div>
-              <div class="concept__row" data-gallery="madebyrox">
-                <figure class="concept__shot" style="--ar: 1.721">
-                  <img src="img/madebyrox_mobile_flow.jpg"
-                    alt="madebyrox on mobile: browse the drop, pick a size, quick add sheet, and a sold-out size opening the text-me sheet"
-                    loading="lazy" width="2000" height="1162">
-                  <figcaption>mobile: browse, pick a size, quick add, text me</figcaption>
-                </figure>
-                <figure class="concept__shot" style="--ar: 1.370">
-                  <img src="img/madebyrox_look_inside.jpg"
-                    alt="madebyrox look inside section: inside-out camo shorts with numbered hotspots on the pocket lining, seams, and fabric"
-                    loading="lazy" width="1600" height="1168">
-                  <figcaption>"look inside," how it's made</figcaption>
-                </figure>
-              </div>
-            </div>
-          </article>
-
-          <div class="projects__minor">
-          <article class="project project--half project--text project--feature">
-            <div class="project__info">
-              <h3 class="project__title">Smart Home Dashboard &amp; Home Lab</h3>
-              <p class="project__desc">Hand-wired custom lighting on an ESP32 microcontroller running WLED, controlled over MQTT. Built a dashboard to control IoT devices; self-host services on Linux/TrueNAS behind Nginx and Cloudflare.</p>
-              <ul class="tag-list">
-                <li class="tag">ESP32</li>
-                <li class="tag">WLED</li>
-                <li class="tag">MQTT</li>
-                <li class="tag">TrueNAS</li>
-                <li class="tag">Nginx</li>
-              </ul>
-            </div>
-            <div class="project__phone" data-gallery="smarthome">
-              <figure>
-                <img src="img/smarthome_dashboard.jpg"
-                  alt="Smart home dashboard on a phone: lights, media, and house controls, room lighting, and door and motion sensors"
-                  loading="lazy" width="840" height="1600">
-              </figure>
-            </div>
-          </article>
-
-          <article class="project project--half project--text">
-            <div class="project__info">
-              <h3 class="project__title">Music Assistant Alexa Skill</h3>
-              <p class="project__desc">Built a Python/Flask API bridge that lets Alexa voice commands control a self-hosted Music Assistant server. Configured the interaction model and audio directives to stream music from the backend to Echo devices.</p>
-              <ul class="tag-list">
-                <li class="tag">Python</li>
-                <li class="tag">Flask</li>
-                <li class="tag">REST APIs</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project project--half project--text">
-            <div class="project__info">
-              <h3 class="project__title">C++ Search Index &amp; Cryptography Engine</h3>
-              <p class="project__desc">Built a C++ program that parses text files, constructs inverted and artist indices, and answers search queries. Wrote Google Test (gTest) unit tests for string-processing and cipher functions, covering edge cases.</p>
-              <ul class="tag-list">
-                <li class="tag">C++</li>
-                <li class="tag">Google Test</li>
-                <li class="tag">Unit Testing</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project project--half project--text">
-            <div class="project__info">
-              <h3 class="project__title">this website!</h3>
-              <p class="project__desc">Designed and coded macc.lol, a responsive portfolio showcasing design, development, and media work, using html, css, and js.</p>
-              <ul class="tag-list">
-                <li class="tag">HTML</li>
-                <li class="tag">CSS</li>
-                <li class="tag">JavaScript</li>
-                <li class="tag">UI/UX</li>
-              </ul>
-            </div>
-          </article>
-          </div>
-
-          <article class="project project--wide project--gallery">
-            <div class="photo-gallery" id="desPhotoGallery" data-gallery="des160">
-              <figure class="photo-gallery__item" data-index="0">
-                <div class="photo-gallery__frame">
-                  <img src="img/p1_architecture.jpg" alt="Light & Shadow - beach coastline study" loading="lazy">
-                </div>
-                <figcaption class="photo-gallery__label">Light &amp; Shadow</figcaption>
-              </figure>
-              <!-- Project 2: Horizontal Carousel -->
-              <figure class="photo-gallery__item photo-gallery__item--carousel" data-index="1">
-                <div class="photo-gallery__frame carousel" id="p2Carousel">
-                  <div class="carousel__track">
-                    <div class="carousel__slide carousel__slide--active">
-                      <img src="img/p2_angle_1.jpg" alt="Angle & Level - granite steps corner perspective"
-                        loading="lazy">
-                    </div>
-                    <div class="carousel__slide">
-                      <img src="img/p2_angle_2.jpg" alt="Angle & Level - granite steps angular composition"
-                        loading="lazy">
-                    </div>
-                    <div class="carousel__slide">
-                      <img src="img/p2_angle_3.jpg" alt="Angle & Level - granite steps overhead view"
-                        loading="lazy">
-                    </div>
-                  </div>
-                  <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide">&#8249;</button>
-                  <button class="carousel__btn carousel__btn--next" aria-label="Next slide">&#8250;</button>
-                  <div class="carousel__dots">
-                    <button class="carousel__dot carousel__dot--active" data-slide="0" aria-label="Slide 1"></button>
-                    <button class="carousel__dot" data-slide="1" aria-label="Slide 2"></button>
-                    <button class="carousel__dot" data-slide="2" aria-label="Slide 3"></button>
-                  </div>
-                </div>
-                <figcaption class="photo-gallery__label">Angle &amp; Level</figcaption>
-              </figure>
-              <figure class="photo-gallery__item" data-index="2">
-                <div class="photo-gallery__frame">
-                  <img src="img/p3_sculpture.jpg" alt="Form, Image & Type - paper form study on black" loading="lazy">
-                </div>
-                <figcaption class="photo-gallery__label">Form, Image &amp; Type</figcaption>
-              </figure>
-              <figure class="photo-gallery__item" data-index="3">
-                <div class="photo-gallery__frame">
-                  <img src="img/p4_still_life.jpg" alt="Studio & Location - kitchen objects composition"
-                    loading="lazy">
-                </div>
-                <figcaption class="photo-gallery__label">Studio &amp; Location</figcaption>
-              </figure>
-            </div>
-            <div class="project__info">
-              <h3 class="project__title">design photography</h3>
-              <p class="project__desc">a collection of photos from my DES160 design photography course, exploring
-                architecture, portraiture, form studies, and still life.</p>
-              <ul class="tag-list">
-                <li class="tag">Photography</li>
-                <li class="tag">Design</li>
-                <li class="tag">DES160</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project project--wide project--split">
-            <div class="project__info">
-              <h3 class="project__title">calendar studies</h3>
-              <p class="project__desc">my first project for DES208. i marked the days of a month as circles, squares,
-                and triangles on a grid, gave one day more weight (march 14, my birthday, and december 25, christmas),
-                then set the full month as a typographic calendar for march 2026. also pictured: an in-class monogram
-                exercise built from my initials.</p>
-              <ul class="tag-list">
-                <li class="tag">InDesign</li>
-                <li class="tag">Illustrator</li>
-                <li class="tag">Typography</li>
-                <li class="tag">DES208</li>
-              </ul>
-            </div>
-            <div class="sheets" data-gallery="des208">
-              <figure class="sheet">
-                <img src="img/des208_birthday.jpg" alt="Calendar study: march as a grid of circles, march 14 enlarged"
-                  loading="lazy" width="395" height="512">
-                <figcaption>march 14</figcaption>
-              </figure>
-              <figure class="sheet">
-                <img src="img/des208_christmas.jpg"
-                  alt="Calendar study: december as a grid of triangles, december 25 enlarged" loading="lazy"
-                  width="395" height="512">
-                <figcaption>december 25</figcaption>
-              </figure>
-              <figure class="sheet">
-                <img src="img/des208_march.jpg" alt="Typographic calendar for march 2026" loading="lazy" width="396"
-                  height="512">
-                <figcaption>march 2026</figcaption>
-              </figure>
-              <figure class="sheet">
-                <img src="img/des208_monogram.png" alt="Monogram exercise built from the letters m, s, and w"
-                  loading="lazy" width="776" height="1200">
-                <figcaption>monogram</figcaption>
-              </figure>
-            </div>
-          </article>
-
-          <article class="project project--wide project--split project--flip">
-            <div class="sheets sheets--riso" data-gallery="des255">
-              <figure class="sheet">
-                <img src="img/des255_riso_start.jpg"
-                  alt="Risograph print: shuffled blue and pink circles before the sort starts" loading="lazy"
-                  width="850" height="1100">
-                <figcaption>initial state</figcaption>
-              </figure>
-              <figure class="sheet">
-                <img src="img/des255_riso_sorted.jpg"
-                  alt="Risograph print: circles sorted from small blue to large pink" loading="lazy" width="850"
-                  height="1100">
-                <figcaption>sorted</figcaption>
-              </figure>
-              <figure class="sheet sheet--square">
-                <img src="img/des255_grid.jpg" alt="A 24 by 24 grid of red, orange, and green squares of varying size"
-                  loading="lazy" width="900" height="900">
-                <figcaption>hand-tracked grid</figcaption>
-              </figure>
-            </div>
-            <div class="project__info">
-              <h3 class="project__title">bubble sort &#8594; riso</h3>
-              <p class="project__desc">creative coding for DES255. a p5.js sketch runs bubble sort on a grid of
-                circles and captures 6 key moments as letter-size risograph prints in blue and fluorescent pink. the
-                grid sketch uses ml5 hand tracking: squares grow under your hand, and pinching and twisting shifts
-                their hue. everythingtome, a third sketch, lets you move Matter.js physics objects by hand through webcam
-                tracking.</p>
-              <ul class="tag-list">
-                <li class="tag">p5.js</li>
-                <li class="tag">ml5.js</li>
-                <li class="tag">Matter.js</li>
-                <li class="tag">Risograph</li>
-                <li class="tag">DES255</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project project--third">
-            <div class="project__shot">
-              <img src="img/genzrealty.jpg" alt="Gen Z Realty" loading="lazy" width="1600" height="1000">
-            </div>
-            <div class="project__info">
-              <h3 class="project__title">Gen Z Realty</h3>
-              <p class="project__desc">A modern real estate brokerage website built on Squarespace. Designed to build
-                trust with a younger demographic through bold imagery and clean UI.</p>
-              <ul class="tag-list">
-                <li class="tag">Squarespace</li>
-                <li class="tag">Web Design</li>
-                <li class="tag">Real Estate</li>
-              </ul>
-              <a href="https://genzrealty.com" target="_blank" rel="noopener" class="project__link">Visit Site <span
-                  aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-
-          <article class="project project--third">
-            <div class="project__shot">
-              <img src="img/cityash.jpg" alt="City Ash" loading="lazy" width="1600" height="1000">
-            </div>
-            <div class="project__info">
-              <h3 class="project__title">City Ash Soap</h3>
-              <p class="project__desc">E-commerce storefront on Shopify for a handcrafted soap and candle brand.
-                Features a custom Chicago skyline illustration and clean product layouts.</p>
-              <ul class="tag-list">
-                <li class="tag">Shopify</li>
-                <li class="tag">E-Commerce</li>
-                <li class="tag">Branding</li>
-              </ul>
-              <a href="https://cityashsoap.com" target="_blank" rel="noopener" class="project__link">Visit Site <span
-                  aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-
-          <article class="project project--third">
-            <div class="project__shot">
-              <img src="img/crystal.jpg" alt="Crystal Services" loading="lazy" width="1600" height="1000">
-            </div>
-            <div class="project__info">
-              <h3 class="project__title">Crystal Services</h3>
-              <p class="project__desc">Landing page for a family-run commercial janitorial company. Built to convert
-                leads with clear calls to action and a professional green brand palette.</p>
-              <ul class="tag-list">
-                <li class="tag">GoDaddy</li>
-                <li class="tag">Landing Page</li>
-                <li class="tag">Service Business</li>
-              </ul>
-              <a href="https://crystalservicesllc.com" target="_blank" rel="noopener" class="project__link">Visit Site
-                <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ HOBBIES ============ -->
-    <section class="section hobbies" id="hobbies">
-      <div class="container section__layout">
-        <header class="section__head">
-        <h2 class="section__title">fun stuff!</h2>
-        <p class="section__intro">whenever i have free time, this is what you'll see me doing!</p>
-        </header>
-        <div class="section__body">
-
-        <div class="hobbies__columns">
-
-          <!-- DJ Sets -->
-          <div class="hobby">
-            <h3 class="hobby__title">djing, music</h3>
-            <p class="hobby__desc">i dj on the side, whatever i feel like playing! if you wanna book me, dm me on
-              instagram. my two latest sets are linked below, as well as my last.fm so you can see what i've been
-              listening to!</p>
-            <div class="hobby__embeds">
-              <iframe title="gamenight on SoundCloud" width="100%" height="166" scrolling="no" frameborder="no"
-                allow="autoplay" loading="lazy"
-                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/macc14/gamenight&color=%23ec74b4&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
-              <iframe title="nostalgiabait on SoundCloud" width="100%" height="166" scrolling="no" frameborder="no"
-                allow="autoplay" loading="lazy"
-                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/macc14/nostalgiabait&color=%23ec74b4&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
-            </div>
-            <a href="https://www.last.fm/user/macc14" target="_blank" rel="noopener" class="hobby__lastfm">
-              <img loading="lazy" src="https://lastfm-recently-played.vercel.app/api?user=macc14"
-                alt="Last.fm Recently Played" />
-            </a>
-          </div>
-
-          <!-- Cinematography / Videos -->
-          <div class="hobby">
-            <h3 class="hobby__title">videography</h3>
-            <p class="hobby__desc">i like recording vlogs and other types of videos, mainly been running a minivlog
-              series recently with my camera. i use a dji osmo pocket 3 to film and adobe premiere pro to edit!</p>
-            <p class="hobby__note">check out my latest videos on <a href="https://instagram.com/maccstuff"
-                target="_blank" rel="noopener">@maccstuff</a>!</p>
-          </div>
-
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <div class="container section__layout">
-        <header class="section__head">
-        <h2 class="section__title contact__title">let's connect!</h2>
-        </header>
-        <div class="section__body">
-        <p class="contact__text">if you're interested in working with me, or just want to chat, feel free to reach
-          out!</p>
-        <div class="contact__links">
-          <a href="https://linkedin.com/in/mackwozniak" target="_blank" rel="noopener" class="btn btn--primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-            </svg>
-            LinkedIn
-          </a>
-          <a href="mailto:mwozn9@uic.edu" class="btn btn--outline">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-            Email Me
-          </a>
-          <a href="https://github.com/macc14" target="_blank" rel="noopener" class="btn btn--outline">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-            </svg>
-            GitHub
-          </a>
-          <a href="https://instagram.com/maccstuff" target="_blank" rel="noopener" class="btn btn--outline">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-            </svg>
-            Instagram
-          </a>
-        </div>
-        </div>
-      </div>
-    </section>
-
+    
+  <section class="wrap hero" id="hero">
+    <div>
+      <p class="hero__greeting rise">hi, i'm</p>
+      <h1 class="rise">mack!<span class="dot">.</span></h1>
+      <p class="sub rise">cs/des @ uic, ui/ux, it + systems integration</p>
+    </div>
+    <nav class="directory rise" aria-label="Pages">
+      <a href="/projects/">projects</a><a href="/about/">about me</a><a href="/experience/">experience</a><a href="/hobbies/">fun stuff!</a>
+    </nav>
+    <figure class="hero__print" id="print">
+      <img src="/img/des255_riso_mid.jpg" alt="Risograph print of a bubble sort midway through, blue and pink circles on cream paper" width="850" height="1100">
+      <figcaption class="rise">bubble sort → riso, DES255</figcaption>
+    </figure>
+  </section>
+    
+  <section class="wrap rise" id="contact">
+    <div class="side">
+      <h2 class="side__head">let's connect!</h2>
+      <div class="side__body">
+    <p class="lead">if you're interested in working with me, or just want to chat, feel free to reach out!</p>
+    <div class="buttons">
+      <a class="button button--filled" href="https://linkedin.com/in/mackwozniak" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><a class="button" href="mailto:mwozn9@uic.edu"><svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M142.15-154.02q-27.6 0-47.86-20.27-20.27-20.26-20.27-47.86v-515.7q0-27.7 20.27-48.03 20.26-20.34 47.86-20.34h675.7q27.7 0 48.03 20.34 20.34 20.33 20.34 48.03v515.7q0 27.6-20.34 47.86-20.33 20.27-48.03 20.27h-675.7Zm675.7-523.33L498.41-467.03q-4.69 2.49-8.81 4.11t-9.6 1.62q-5.48 0-9.6-1.62-4.12-1.62-8.81-4.11L142.15-677.35v455.2h675.7v-455.2ZM480-519.85l333.85-218h-666.7l332.85 218Zm-337.85-157.5v7.72-43.02.81-26.01 25.63-1.15 43.74-7.72 455.2-455.2Z"/></svg>Email Me</a><a class="button" href="https://github.com/macc14" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a><a class="button" href="https://instagram.com/maccstuff" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>Instagram</a>
+    </div></div>
+    </div>
+  </section>
   </main>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button class="lightbox__close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
-    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
-    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
-    <figure class="lightbox__figure">
-      <img class="lightbox__img" id="lightboxImg" src="" alt="Enlarged photo">
-      <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
-    </figure>
-  </div>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p class="footer__logo">MW<span class="accent">.</span></p>
-      <p class="footer__copy">&copy; 2026 macc.lol</p>
+  <footer class="footer rise">
+    <div class="wrap footer__inner">
+      <a class="logo" href="/" aria-label="Home">MW<span class="dot">.</span></a>
+      <p>© 2026 macc.lol</p>
     </div>
   </footer>
-
-  <script src="script.js?v=20261204" defer></script>
 </body>
 
 </html>

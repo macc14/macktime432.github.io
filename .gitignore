@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+
+# local config and secrets
+.wrangler/
+.dev.vars
+.codes.txt
