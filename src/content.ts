@@ -22,10 +22,15 @@ export interface Link {
 }
 
 export interface Project {
+  /** Its own address, on its category's page: /projects/websites/#id */
+  id: string;
   title: string;
   text: string;
   tags: string[];
   link?: Link;
+  /** Shown side by side, or as one big picture with thumbnails if `gallery` is set. */
+  shots?: Shot[];
+  gallery?: boolean;
 }
 
 export interface Job {
@@ -56,6 +61,12 @@ export interface Page {
   description: string;
 }
 
+/** A group of projects, on a page of its own. */
+export interface Category extends Page {
+  cover: Photo;
+  list: Project[];
+}
+
 const photo = (src: string, width: number, height: number, alt: string): Photo => ({
   src: `/img/${src}`,
   alt,
@@ -66,6 +77,9 @@ const photo = (src: string, width: number, height: number, alt: string): Photo =
 const shot = (caption: string | undefined, ...photos: Photo[]): Shot => ({ caption, photos });
 
 export const meta = {
+  /** On the browser tab. */
+  tab: "hi, i'm mack!",
+  /** On previews of shared links. */
   title: 'Mack Wozniak',
   description:
     'Mack Wozniak, a computer science + design student at UIC building software, interfaces, and the systems behind them.',
@@ -218,170 +232,197 @@ export const skills: { title: string; groups: TagGroup[] } = {
   ],
 };
 
-export const projects = {
+export const projects: { title: string; intro: string; categories: Category[] } = {
   title: 'projects',
   intro: "work i've done focusing on my future career path",
 
-  encore: {
-    title: 'Encore (iOS App)',
-    text: 'Built a native iOS app in SwiftUI and SwiftData to log upcoming and past concerts. Integrated the Bandsintown, Ticketmaster, and Setlist.fm REST APIs to autofill event details and fetch setlists. Added WidgetKit home-screen countdowns and notification reminders; designed the full UI and original logo.',
-    tags: ['SwiftUI', 'SwiftData', 'WidgetKit', 'REST APIs'],
-    link: { label: 'View Repository', href: 'https://github.com/macc14/encore' },
-    shots: [
-      shot(undefined, photo('encore_upcoming.jpg', 590, 1200, 'Encore upcoming view')),
-      shot(undefined, photo('encore_past.jpg', 590, 1200, 'Encore past view')),
-      shot(undefined, photo('encore_stats.jpg', 590, 1200, 'Encore stats view')),
-      shot(undefined, photo('encore_detail.jpg', 599, 1200, 'Encore detail view')),
-    ],
-  },
-
-  madebyrox: {
-    title: 'madebyrox Shop Redesign (Figma)',
-    text: "Redesigned the shop page from scratch for madebyrox, my friend Landon Roxas's small-batch clothing brand from the Bay, as a side project outside of classes. Put sizes, fit notes, and stock right on each product card, turned sold-out sizes into a text-me-when-it's-back signup, and added a \"look inside\" section on how each piece is made. Designed for desktop and mobile, then wired both into a clickable prototype.",
-    tags: ['Figma', 'UI/UX', 'Prototyping', 'Responsive Design', 'E-Commerce'],
-    shots: [
-      shot(
-        'desktop hero',
-        photo('madebyrox_desktop_hero.jpg', 1600, 1060, 'madebyrox desktop shop: shop the latest drop headline, film-strip photos of both pieces, and a join the text list bar above the nav'),
-      ),
-      shot(
-        'desktop + mobile',
-        photo('madebyrox_cover.jpg', 1000, 1250, 'madebyrox shop redesign on desktop and mobile, side by side on a yellow background'),
-      ),
-      shot(
-        'sizes and fit notes on every card',
-        photo('madebyrox_shop_grid.jpg', 1600, 1297, 'madebyrox product grid: product cards with size chips, fit notes, and add-to-bag buttons, next to a text-list signup card'),
-      ),
-      shot(
-        'sold-out size → restock text',
-        photo('madebyrox_restock.jpg', 1600, 1060, "madebyrox restock modal: size M is sold out, with a phone number field and a text me when it's back button"),
-      ),
-      shot(
-        'mobile: browse, pick a size, quick add, text me',
-        photo('madebyrox_mobile_flow.jpg', 2000, 1162, 'madebyrox on mobile: browse the drop, pick a size, quick add sheet, and a sold-out size opening the text-me sheet'),
-      ),
-      shot(
-        '"look inside," how it\'s made',
-        photo('madebyrox_look_inside.jpg', 1600, 1168, 'madebyrox look inside section: inside-out camo shorts with numbered hotspots on the pocket lining, seams, and fabric'),
-      ),
-    ],
-  },
-
-  rangeExtras: {
-    title: 'Range Extras for Home Assistant',
-    text: "Built a custom Home Assistant integration in Python that adds what the built-in SmartThings one is missing for my Samsung range: an on/off sensor for each burner, and sending a mode, temperature, and time to the oven. Reuses the existing SmartThings connection, won't send if nobody is home or the oven is already on, and is tested with pytest against a simulated range.",
-    tags: ['Python', 'Home Assistant', 'SmartThings', 'pytest'],
-    link: { label: 'View Repository', href: 'https://github.com/macc14/range-extras' },
-    shot: shot(
-      undefined,
-      photo('range_extras.jpg', 840, 1452, 'Range Extras in Home Assistant: a live view of the five burners, and buttons that send a cooking mode, temperature, and time to the oven'),
-    ),
-  },
-
-  smartHome: {
-    title: 'Smart Home Dashboard & Home Lab',
-    text: 'Hand-wired custom lighting on an ESP32 microcontroller running WLED, controlled over MQTT. Built a dashboard to control IoT devices; self-host services on Linux/TrueNAS behind Nginx and Cloudflare.',
-    tags: ['ESP32', 'WLED', 'MQTT', 'TrueNAS', 'Nginx'],
-    shots: [
-      shot(undefined, photo('dashboard_home.jpg', 840, 1800, 'Smart home dashboard on a phone, top of the home page: greeting, weather, bedroom lights with brightness sliders, and light scenes')),
-      shot(undefined, photo('dashboard_media.jpg', 840, 1800, 'Smart home dashboard, further down: music and TV controls, and what is going on in the house right now, with private details blurred')),
-      shot(undefined, photo('dashboard_rooms.jpg', 840, 1800, 'Smart home dashboard, rooms by floor: lights, speakers, and TVs for each room')),
-    ],
-  },
-
-  code: [
+  /** The buttons on the projects page. Each opens its own page, with its projects in this order. */
+  categories: [
     {
-      title: 'Music Assistant Alexa Skill',
-      text: 'Built a Python/Flask API bridge that lets Alexa voice commands control a self-hosted Music Assistant server. Configured the interaction model and audio directives to stream music from the backend to Echo devices.',
-      tags: ['Python', 'Flask', 'REST APIs'],
+      path: '/projects/websites/',
+      nav: 'Websites',
+      title: 'websites',
+      description: 'Websites designed and built by Mack Wozniak.',
+      cover: photo('mgcoaching.jpg', 1600, 1000, ''),
+      list: [
+        {
+          id: 'mgcoaching',
+          title: 'Mastering Growth (mgcoach.ing)',
+          text: 'Website for a Chicago tutoring and family coaching practice. Each service has its own page, and parents can pick a time on the built-in calendar.',
+          tags: ['Next.js', 'Web Design', 'Education'],
+          link: { label: 'Visit Site', href: 'https://mgcoach.ing' },
+          shots: [shot(undefined, photo('mgcoaching.jpg', 1600, 1000, 'Mastering Growth home page: a large serif headline next to an illustration of green branches with red berries'))],
+        },
+        {
+          id: 'gen-z-realty',
+          title: 'Gen Z Realty',
+          text: 'A modern real estate brokerage website built on Squarespace. Designed to build trust with a younger demographic through bold imagery and clean UI.',
+          tags: ['Squarespace', 'Web Design', 'Real Estate'],
+          link: { label: 'Visit Site', href: 'https://genzrealty.com' },
+          shots: [shot(undefined, photo('genzrealty.jpg', 1600, 1000, 'Gen Z Realty home page'))],
+        },
+        {
+          id: 'city-ash-soap',
+          title: 'City Ash Soap',
+          text: 'E-commerce storefront on Shopify for a handcrafted soap and candle brand. Features a custom Chicago skyline illustration and clean product layouts.',
+          tags: ['Shopify', 'E-Commerce', 'Branding'],
+          link: { label: 'Visit Site', href: 'https://cityashsoap.com' },
+          shots: [shot(undefined, photo('cityash.jpg', 1600, 1000, 'City Ash Soap home page'))],
+        },
+        {
+          id: 'this-website',
+          title: 'this website!',
+          text: 'Designed and coded macc.lol, a responsive portfolio showcasing design, development, and media work, using html, css, and typescript.',
+          tags: ['HTML', 'CSS', 'TypeScript', 'UI/UX'],
+        },
+      ],
     },
     {
-      title: 'C++ Search Index & Cryptography Engine',
-      text: 'Built a C++ program that parses text files, constructs inverted and artist indices, and answers search queries. Wrote Google Test (gTest) unit tests for string-processing and cipher functions, covering edge cases.',
-      tags: ['C++', 'Google Test', 'Unit Testing'],
+      path: '/projects/software/',
+      nav: 'Software',
+      title: 'software',
+      description: 'An iOS app and a C++ search engine by Mack Wozniak.',
+      cover: photo('encore_upcoming.jpg', 590, 1200, ''),
+      list: [
+        {
+          id: 'encore',
+          title: 'Encore (iOS App)',
+          text: 'Built a native iOS app in SwiftUI and SwiftData to log upcoming and past concerts. Integrated the Bandsintown, Ticketmaster, and Setlist.fm REST APIs to autofill event details and fetch setlists. Added WidgetKit home-screen countdowns and notification reminders; designed the full UI and original logo.',
+          tags: ['SwiftUI', 'SwiftData', 'WidgetKit', 'REST APIs'],
+          link: { label: 'View Repository', href: 'https://github.com/macc14/encore' },
+          shots: [
+            shot(undefined, photo('encore_upcoming.jpg', 590, 1200, 'Encore upcoming view')),
+            shot(undefined, photo('encore_past.jpg', 590, 1200, 'Encore past view')),
+            shot(undefined, photo('encore_stats.jpg', 590, 1200, 'Encore stats view')),
+            shot(undefined, photo('encore_detail.jpg', 599, 1200, 'Encore detail view')),
+          ],
+        },
+        {
+          id: 'search-index',
+          title: 'C++ Search Index & Cryptography Engine',
+          text: 'Built a C++ program that parses text files, constructs inverted and artist indices, and answers search queries. Wrote Google Test (gTest) unit tests for string-processing and cipher functions, covering edge cases.',
+          tags: ['C++', 'Google Test', 'Unit Testing'],
+        },
+      ],
     },
     {
-      title: 'this website!',
-      text: 'Designed and coded macc.lol, a responsive portfolio showcasing design, development, and media work, using html, css, and typescript.',
-      tags: ['HTML', 'CSS', 'TypeScript', 'UI/UX'],
+      path: '/projects/smart-home/',
+      nav: 'Smart Home',
+      title: 'smart home',
+      description: 'Home Assistant, Alexa, and home lab projects by Mack Wozniak.',
+      cover: photo('dashboard_home.jpg', 840, 1800, ''),
+      list: [
+        {
+          id: 'smart-home',
+          title: 'Smart Home Dashboard & Home Lab',
+          text: 'Hand-wired custom lighting on an ESP32 microcontroller running WLED, controlled over MQTT. Built a dashboard to control IoT devices; self-host services on Linux/TrueNAS behind Nginx and Cloudflare.',
+          tags: ['ESP32', 'WLED', 'MQTT', 'TrueNAS', 'Nginx'],
+          shots: [
+            shot(undefined, photo('dashboard_home.jpg', 840, 1800, 'Smart home dashboard on a phone, top of the home page: greeting, weather, bedroom lights with brightness sliders, and light scenes')),
+            shot(undefined, photo('dashboard_media.jpg', 840, 1800, 'Smart home dashboard, further down: music and TV controls, and what is going on in the house right now, with private details blurred')),
+            shot(undefined, photo('dashboard_rooms.jpg', 840, 1800, 'Smart home dashboard, rooms by floor: lights, speakers, and TVs for each room')),
+          ],
+        },
+        {
+          id: 'range-extras',
+          title: 'Range Extras for Home Assistant',
+          text: "Built a custom Home Assistant integration in Python that adds what the built-in SmartThings one is missing for my Samsung range: an on/off sensor for each burner, and sending a mode, temperature, and time to the oven. Reuses the existing SmartThings connection, won't send if nobody is home or the oven is already on, and is tested with pytest against a simulated range.",
+          tags: ['Python', 'Home Assistant', 'SmartThings', 'pytest'],
+          link: { label: 'View Repository', href: 'https://github.com/macc14/range-extras' },
+          shots: [shot(undefined, photo('range_extras.jpg', 840, 1452, 'Range Extras in Home Assistant: a live view of the five burners, and buttons that send a cooking mode, temperature, and time to the oven'))],
+        },
+        {
+          id: 'alexa-skill',
+          title: 'Music Assistant Alexa Skill',
+          text: 'Built a Python/Flask API bridge that lets Alexa voice commands control a self-hosted Music Assistant server. Configured the interaction model and audio directives to stream music from the backend to Echo devices.',
+          tags: ['Python', 'Flask', 'REST APIs'],
+        },
+      ],
+    },
+    {
+      path: '/projects/design/',
+      nav: 'Design',
+      title: 'design',
+      description: 'Interface, print, and photography projects by Mack Wozniak.',
+      cover: photo('des255_riso_sorted.jpg', 850, 1100, ''),
+      list: [
+        {
+          id: 'madebyrox',
+          gallery: true,
+          title: 'madebyrox Shop Redesign (Figma)',
+          text: "Redesigned the shop page from scratch for madebyrox, my friend Landon Roxas's small-batch clothing brand from the Bay, as a side project outside of classes. Put sizes, fit notes, and stock right on each product card, turned sold-out sizes into a text-me-when-it's-back signup, and added a \"look inside\" section on how each piece is made. Designed for desktop and mobile, then wired both into a clickable prototype.",
+          tags: ['Figma', 'UI/UX', 'Prototyping', 'Responsive Design', 'E-Commerce'],
+          shots: [
+            shot(
+              'desktop hero',
+              photo('madebyrox_desktop_hero.jpg', 1600, 1060, 'madebyrox desktop shop: shop the latest drop headline, film-strip photos of both pieces, and a join the text list bar above the nav'),
+            ),
+            shot(
+              'desktop + mobile',
+              photo('madebyrox_cover.jpg', 1000, 1250, 'madebyrox shop redesign on desktop and mobile, side by side on a yellow background'),
+            ),
+            shot(
+              'sizes and fit notes on every card',
+              photo('madebyrox_shop_grid.jpg', 1600, 1297, 'madebyrox product grid: product cards with size chips, fit notes, and add-to-bag buttons, next to a text-list signup card'),
+            ),
+            shot(
+              'sold-out size → restock text',
+              photo('madebyrox_restock.jpg', 1600, 1060, "madebyrox restock modal: size M is sold out, with a phone number field and a text me when it's back button"),
+            ),
+            shot(
+              'mobile: browse, pick a size, quick add, text me',
+              photo('madebyrox_mobile_flow.jpg', 2000, 1162, 'madebyrox on mobile: browse the drop, pick a size, quick add sheet, and a sold-out size opening the text-me sheet'),
+            ),
+            shot(
+              '"look inside," how it\'s made',
+              photo('madebyrox_look_inside.jpg', 1600, 1168, 'madebyrox look inside section: inside-out camo shorts with numbered hotspots on the pocket lining, seams, and fabric'),
+            ),
+          ],
+        },
+        {
+          id: 'riso',
+          title: 'bubble sort → riso',
+          text: 'creative coding for DES255. a p5.js sketch runs bubble sort on a grid of circles and captures 6 key moments as letter-size risograph prints in blue and fluorescent pink. the grid sketch uses ml5 hand tracking: squares grow under your hand, and pinching and twisting shifts their hue. everythingtome, a third sketch, lets you move Matter.js physics objects by hand through webcam tracking.',
+          tags: ['p5.js', 'ml5.js', 'Matter.js', 'Risograph', 'DES255'],
+          shots: [
+            shot('initial state', photo('des255_riso_start.jpg', 850, 1100, 'Risograph print: shuffled blue and pink circles before the sort starts')),
+            shot('sorted', photo('des255_riso_sorted.jpg', 850, 1100, 'Risograph print: circles sorted from small blue to large pink')),
+            shot('hand-tracked grid', photo('des255_grid.jpg', 900, 900, 'A 24 by 24 grid of red, orange, and green squares of varying size')),
+          ],
+        },
+        {
+          id: 'photography',
+          gallery: true,
+          title: 'design photography',
+          text: 'a collection of photos from my DES160 design photography course, exploring architecture, portraiture, form studies, and still life.',
+          tags: ['Photography', 'Design', 'DES160'],
+          shots: [
+            shot('Light & Shadow', photo('p1_architecture.jpg', 1800, 1350, 'Light & Shadow - beach coastline study')),
+            shot('Form, Image & Type', photo('p3_sculpture.jpg', 1800, 1350, 'Form, Image & Type - paper form study on black')),
+            shot('Studio & Location', photo('p4_still_life.jpg', 1350, 1800, 'Studio & Location - kitchen objects composition')),
+            shot(
+              'Angle & Level',
+              photo('p2_angle_1.jpg', 1400, 1400, 'Angle & Level - granite steps corner perspective'),
+              photo('p2_angle_2.jpg', 1400, 1400, 'Angle & Level - granite steps angular composition'),
+              photo('p2_angle_3.jpg', 1400, 1400, 'Angle & Level - granite steps overhead view'),
+            ),
+          ],
+        },
+        {
+          id: 'calendar',
+          title: 'calendar studies',
+          text: 'my first project for DES208. i marked the days of a month as circles, squares, and triangles on a grid, gave one day more weight (march 14, my birthday, and december 25, christmas), then set the full month as a typographic calendar for march 2026. also pictured: an in-class monogram exercise built from my initials.',
+          tags: ['InDesign', 'Illustrator', 'Typography', 'DES208'],
+          shots: [
+            shot('march 14', photo('des208_birthday.jpg', 395, 512, 'Calendar study: march as a grid of circles, march 14 enlarged')),
+            shot('december 25', photo('des208_christmas.jpg', 395, 512, 'Calendar study: december as a grid of triangles, december 25 enlarged')),
+            shot('march 2026', photo('des208_march.jpg', 396, 512, 'Typographic calendar for march 2026')),
+            shot('monogram', photo('des208_monogram.png', 776, 1200, 'Monogram exercise built from the letters m, s, and w')),
+          ],
+        },
+      ],
     },
   ],
-
-  photography: {
-    title: 'design photography',
-    text: 'a collection of photos from my DES160 design photography course, exploring architecture, portraiture, form studies, and still life.',
-    tags: ['Photography', 'Design', 'DES160'],
-    shots: [
-      shot('Light & Shadow', photo('p1_architecture.jpg', 1800, 1350, 'Light & Shadow - beach coastline study')),
-      shot('Form, Image & Type', photo('p3_sculpture.jpg', 1800, 1350, 'Form, Image & Type - paper form study on black')),
-      shot('Studio & Location', photo('p4_still_life.jpg', 1350, 1800, 'Studio & Location - kitchen objects composition')),
-      shot(
-        'Angle & Level',
-        photo('p2_angle_1.jpg', 1400, 1400, 'Angle & Level - granite steps corner perspective'),
-        photo('p2_angle_2.jpg', 1400, 1400, 'Angle & Level - granite steps angular composition'),
-        photo('p2_angle_3.jpg', 1400, 1400, 'Angle & Level - granite steps overhead view'),
-      ),
-    ],
-  },
-
-  calendar: {
-    title: 'calendar studies',
-    text: 'my first project for DES208. i marked the days of a month as circles, squares, and triangles on a grid, gave one day more weight (march 14, my birthday, and december 25, christmas), then set the full month as a typographic calendar for march 2026. also pictured: an in-class monogram exercise built from my initials.',
-    tags: ['InDesign', 'Illustrator', 'Typography', 'DES208'],
-    shots: [
-      shot('march 14', photo('des208_birthday.jpg', 395, 512, 'Calendar study: march as a grid of circles, march 14 enlarged')),
-      shot('december 25', photo('des208_christmas.jpg', 395, 512, 'Calendar study: december as a grid of triangles, december 25 enlarged')),
-      shot('march 2026', photo('des208_march.jpg', 396, 512, 'Typographic calendar for march 2026')),
-      shot('monogram', photo('des208_monogram.png', 776, 1200, 'Monogram exercise built from the letters m, s, and w')),
-    ],
-  },
-
-  riso: {
-    title: 'bubble sort → riso',
-    text: 'creative coding for DES255. a p5.js sketch runs bubble sort on a grid of circles and captures 6 key moments as letter-size risograph prints in blue and fluorescent pink. the grid sketch uses ml5 hand tracking: squares grow under your hand, and pinching and twisting shifts their hue. everythingtome, a third sketch, lets you move Matter.js physics objects by hand through webcam tracking.',
-    tags: ['p5.js', 'ml5.js', 'Matter.js', 'Risograph', 'DES255'],
-    shots: [
-      shot('initial state', photo('des255_riso_start.jpg', 850, 1100, 'Risograph print: shuffled blue and pink circles before the sort starts')),
-      shot('sorted', photo('des255_riso_sorted.jpg', 850, 1100, 'Risograph print: circles sorted from small blue to large pink')),
-      shot('hand-tracked grid', photo('des255_grid.jpg', 900, 900, 'A 24 by 24 grid of red, orange, and green squares of varying size')),
-    ],
-  },
-
-  clients: [
-    {
-      title: 'Gen Z Realty',
-      text: 'A modern real estate brokerage website built on Squarespace. Designed to build trust with a younger demographic through bold imagery and clean UI.',
-      tags: ['Squarespace', 'Web Design', 'Real Estate'],
-      link: { label: 'Visit Site', href: 'https://genzrealty.com' },
-      photo: photo('genzrealty.jpg', 1600, 1000, 'Gen Z Realty'),
-    },
-    {
-      title: 'City Ash Soap',
-      text: 'E-commerce storefront on Shopify for a handcrafted soap and candle brand. Features a custom Chicago skyline illustration and clean product layouts.',
-      tags: ['Shopify', 'E-Commerce', 'Branding'],
-      link: { label: 'Visit Site', href: 'https://cityashsoap.com' },
-      photo: photo('cityash.jpg', 1600, 1000, 'City Ash'),
-    },
-    {
-      title: 'Crystal Services',
-      text: 'Landing page for a family-run commercial janitorial company. Built to convert leads with clear calls to action and a professional green brand palette.',
-      tags: ['GoDaddy', 'Landing Page', 'Service Business'],
-      link: { label: 'Visit Site', href: 'https://crystalservicesllc.com' },
-      photo: photo('crystal.jpg', 1600, 1000, 'Crystal Services'),
-    },
-  ],
-} satisfies {
-  title: string;
-  intro: string;
-  encore: Project & { shots: Shot[] };
-  madebyrox: Project & { shots: Shot[] };
-  rangeExtras: Project & { shot: Shot };
-  smartHome: Project & { shots: Shot[] };
-  code: Project[];
-  photography: Project & { shots: Shot[] };
-  calendar: Project & { shots: Shot[] };
-  riso: Project & { shots: Shot[] };
-  clients: (Project & { photo: Photo })[];
 };
 
 export const hobbies = {

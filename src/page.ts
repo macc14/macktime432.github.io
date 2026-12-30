@@ -2,7 +2,7 @@
 // (and can be read by search engines) before any script loads.
 
 import * as content from './content.ts';
-import type { Link, Page, Photo, Project, Shot } from './content.ts';
+import type { Category, Link, Page, Photo, Project, Shot } from './content.ts';
 import { html, Html } from './html.ts';
 import { icon } from './icons.ts';
 
@@ -16,17 +16,17 @@ const tags = (items: readonly string[]): Html =>
 const image = (photo: Photo, eager = false): Html =>
   html`<img src="${photo.src}" alt="${photo.alt}" width="${photo.width}" height="${photo.height}"${!eager && html` loading="lazy"`}>`;
 
+/** How wide a photo is for its height, for style.css to size it with. */
+const ratio = ([photo]: Photo[]): number => (photo ? photo.width / photo.height : 1);
+
 /** A photo that opens in the viewer. Everything inside one [data-gallery] is one set. */
 const zoomable = (photo: Photo): Html =>
-  html`<button class="zoom" type="button" style="--ar:${(photo.width / photo.height).toFixed(4)}">${image(photo)}</button>`;
+  html`<button class="zoom" type="button">${image(photo)}</button>`;
 
-const figure = (shot: Shot): Html => {
-  const [photo] = shot.photos;
-  return html`<figure class="shot" style="--ar:${photo ? (photo.width / photo.height).toFixed(4) : 1}">
+const figure = (shot: Shot): Html => html`<figure class="shot" style="--ar:${ratio(shot.photos).toFixed(4)}">
     ${shot.photos.map(zoomable)}
     ${shot.caption && html`<figcaption>${shot.caption}</figcaption>`}
   </figure>`;
-};
 
 /** One big photo with the rest as thumbnails. The viewer shows them whole, with their captions. */
 const gallery = (shots: Shot[]): Html => html`<div class="gallery" data-gallery>${shots.map(figure)}</div>`;
@@ -34,8 +34,8 @@ const gallery = (shots: Shot[]): Html => html`<div class="gallery" data-gallery>
 const textLink = (link: Link): Html =>
   html`<a class="text-link" href="${link.href}"${external(link.href)}>${link.label} ${icon('arrow_outward')}</a>`;
 
-const projectText = (project: Project): Html => html`<div class="card__text">
-    <h2 class="h3">${project.title}</h2>
+const projectText = (project: Project): Html => html`<div class="slide__text">
+    <h2>${project.title}</h2>
     <p>${project.text}</p>
     ${tags(project.tags)}
     ${project.link && textLink(project.link)}
@@ -61,15 +61,20 @@ const pageHead = (page: Page, below?: Html): Html => html`
 
 const intro = (text: string): Html => html`<p class="intro">${text}</p>`;
 
+/** The projects page and its categories. They show work only; the other pages end with how to reach me. */
+const inProjects = (page?: Page): boolean => page?.path.startsWith(content.pages.projects.path) ?? false;
+
 /** The way around the site: a small bar at the bottom of the screen, on every page. */
 function dock(current?: Page): Html {
+  const contactLink = inProjects(current) ? '/#contact' : '#contact';
+  // a category's page counts as part of Projects
+  const currentIn = ({ path }: Page): Html | false | undefined =>
+    current?.path.startsWith(path) && html` aria-current="${current.path === path ? 'page' : 'true'}"`;
   return html`
   <nav class="dock rise" aria-label="Main">
     ${current && html`<a class="logo" href="/" aria-label="Home">MW<span class="dot">.</span></a>`}
-    ${directory.map((page) => page === current
-      ? html`<a href="${page.path}" aria-current="page">${page.nav}</a>`
-      : html`<a href="${page.path}">${page.nav}</a>`)}
-    <a class="dock__contact" href="#contact">Contact</a>
+    ${directory.map((page) => html`<a href="${page.path}"${currentIn(page)}>${page.nav}</a>`)}
+    <a class="dock__contact" href="${contactLink}">Contact</a>
   </nav>`;
 }
 
@@ -99,48 +104,43 @@ function home(): Html {
   </section>`;
 }
 
+/** How wide a row of pictures is for its height. */
+const rowRatio = (shots: Shot[]): number => shots.reduce((total, shot) => total + ratio(shot.photos), 0);
+
+/** Pictures side by side, all the same height. */
+const strip = (shots: Shot[]): Html => html`<div class="strip" data-gallery style="--sum:${rowRatio(shots).toFixed(4)}">${shots.map(figure)}</div>`;
+
+/** Text and pictures share a card side by side, unless the pictures are a long row or there are none. */
+const slideClass = ({ shots, gallery }: Project): string => {
+  if (!shots) return 'slide slide--text';
+  return !gallery && rowRatio(shots) > 2.2 ? 'slide slide--stacked' : 'slide';
+};
+
 function projects(): Html {
-  const { encore, madebyrox, rangeExtras, smartHome, code, photography, calendar, riso, clients } = content.projects;
-
+  const { intro: line, categories } = content.projects;
   return html`
-  ${pageHead(content.pages.projects, intro(content.projects.intro))}
-  <div class="wrap work">
-    <article class="card card--split span-12">
-      ${projectText(encore)}
-      <div class="strip" data-gallery>${encore.shots.map(figure)}</div>
-    </article>
+  ${pageHead(content.pages.projects, intro(line))}
+  <nav class="wrap categories rise" aria-label="Kinds of projects">
+    ${categories.map((category) => html`<a href="${category.path}">${image(category.cover, true)}<span>${category.title}</span></a>`)}
+  </nav>`;
+}
 
-    <article class="card span-7">${projectText(madebyrox)}${gallery(madebyrox.shots)}</article>
-
-    <article class="card card--phone span-5">
-      ${projectText(rangeExtras)}
-      <div class="phone" data-gallery>${figure(rangeExtras.shot)}</div>
-    </article>
-
-    <article class="card card--split span-12">
-      ${projectText(smartHome)}
-      <div class="strip" data-gallery>${smartHome.shots.map(figure)}</div>
-    </article>
-
-    <div class="card card--code span-12">
-      ${code.map((project) => html`<article>${projectText(project)}</article>`)}
-    </div>
-
-    <article class="card span-6">
-      ${projectText(riso)}
-      <div class="strip" data-gallery>${riso.shots.map(figure)}</div>
-    </article>
-
-    <article class="card span-6">${projectText(photography)}${gallery(photography.shots)}</article>
-
-    <article class="card card--split span-12">
-      ${projectText(calendar)}
-      <div class="strip" data-gallery>${calendar.shots.map(figure)}</div>
-    </article>
-
-    ${clients.map((project) => html`<article class="card card--client span-4">
-      ${image(project.photo)}
+/** One category's projects, shown one at a time (slides.ts), with the way to the others on top. */
+function category({ title, path, list }: Category): Html {
+  return html`
+  <header class="wrap tabs">
+    <h1 class="unseen">${title}</h1>
+    <nav aria-label="Kinds of projects">
+      ${content.projects.categories.map((other) => html`<a href="${other.path}"${other.path === path && html` aria-current="page"`}>${other.title}</a>`)}
+    </nav>
+  </header>
+  <nav class="dots" aria-label="Projects">
+    ${list.map((project) => html`<a href="#${project.id}" aria-label="${project.title}"></a>`)}
+  </nav>
+  <div class="slides">
+    ${list.map((project) => html`<article class="${slideClass(project)}" id="${project.id}">
       ${projectText(project)}
+      ${project.shots && (project.gallery ? gallery(project.shots) : strip(project.shots))}
     </article>`)}
   </div>
   ${viewer()}`;
@@ -260,16 +260,17 @@ interface Version {
 /** `version` busts the browser cache when the styles or script change. */
 function render(version: Version, body: Html, current?: Page): string {
   const { meta } = content;
-  const title = current ? `${current.nav} - ${meta.title}` : meta.title;
+  const oneScreen = inProjects(current) && current !== content.pages.projects; // a category's page, all card
+  const titled = (site: string): string => (current ? `${current.nav} - ${site}` : site);
   return html`<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
+  <title>${titled(meta.tab)}</title>
   <meta name="description" content="${current?.description ?? meta.description}">
-  <meta property="og:title" content="${title}">
+  <meta property="og:title" content="${titled(meta.title)}">
   <meta property="og:description" content="${current?.description ?? meta.shareDescription}">
   <meta property="og:url" content="${new URL(current?.path ?? '/', meta.url).href}">
   <meta property="og:image" content="${meta.image}">
@@ -295,15 +296,15 @@ function render(version: Version, body: Html, current?: Page): string {
 
   <main>
     ${body}
-    ${contact()}
+    ${!inProjects(current) && contact()}
   </main>
-
+${!oneScreen && html`
   <footer class="footer rise">
     <div class="wrap footer__inner">
       <a class="logo" href="/" aria-label="Home">MW<span class="dot">.</span></a>
       <p>${content.footer}</p>
     </div>
-  </footer>
+  </footer>`}
 </body>
 
 </html>
@@ -312,10 +313,11 @@ function render(version: Version, body: Html, current?: Page): string {
 
 /** Every page of the site, keyed by the file it is written to. */
 export function site(version: Version): Record<string, string> {
-  const { pages } = content;
+  const { pages, projects: { categories } } = content;
   return {
     'index.html': render(version, home()),
     'projects/index.html': render(version, projects(), pages.projects),
+    ...Object.fromEntries(categories.map((page) => [`${page.path.slice(1)}index.html`, render(version, category(page), page)])),
     'about/index.html': render(version, about(), pages.about),
     'experience/index.html': render(version, experience(), pages.experience),
     'hobbies/index.html': render(version, hobbies(), pages.hobbies),

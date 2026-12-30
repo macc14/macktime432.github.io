@@ -1,8 +1,9 @@
-// The only script that ships to the browser: the opening, dock, theme button and photo viewer.
+// The only script that ships to the browser: the opening, dock, theme button, project slides and photo viewer.
 
 import { setUpDock } from './dock.ts';
 import { find } from './find.ts';
 import { playIntro } from './intro.ts';
+import { setUpSlides } from './slides.ts';
 import { setUpViewer } from './viewer.ts';
 
 void playIntro();
@@ -40,7 +41,10 @@ themeButton.addEventListener('click', () => {
   labelThemeButton();
 });
 
-// ---- Photo viewer ----
+// ---- Projects ----
+
+const slides = document.querySelector<HTMLElement>('.slides');
+if (slides) setUpSlides(slides);
 
 const viewer = document.querySelector<HTMLDialogElement>('#viewer');
 if (viewer) setUpViewer(viewer);

@@ -50,10 +50,10 @@ function bubble(from: Element | null, to: Element | null): void {
 export function setUpDock(): void {
   const dock = find('.dock', HTMLElement);
   const contactLink = find('.dock__contact', HTMLAnchorElement);
-  const pageLink = dock.querySelector('[aria-current="page"]');
+  const pageLink = dock.querySelector('[aria-current]');
   const lit = (): Element | null => (contactLink.hasAttribute('aria-current') ? contactLink : pageLink);
 
-  // Contact is the last section of every page, not a page of its own, so its link
+  // Contact is the last section of most pages, not a page of its own, so its link
   // is lit while that section is on screen, instead of the page's own link.
   const lightContact = (on: boolean): void => {
     const from = lit();
@@ -62,9 +62,10 @@ export function setUpDock(): void {
     bubble(from, lit());
   };
 
+  const contact = document.querySelector('#contact');
   const mostly = 0.6;
   let arriving = true;
-  new IntersectionObserver(
+  const watcher = new IntersectionObserver(
     (entries) => {
       const visible = (entries.at(-1)?.intersectionRatio ?? 0) >= mostly;
       // on a very tall screen it can be visible from the start: that isn't going to it
@@ -72,14 +73,15 @@ export function setUpDock(): void {
       arriving = false;
     },
     { threshold: mostly },
-  ).observe(find('#contact', HTMLElement));
+  );
+  if (contact) watcher.observe(contact); // the projects pages don't have one; there the link leads home
   contactLink.addEventListener('click', () => lightContact(true));
 
   // Every page is its own document, so the page you leave notes which link was lit,
   // and the page you arrive on starts its glow from there.
   try {
     const last = sessionStorage.getItem(STORED);
-    if (last !== null) bubble(dock.querySelector(`a[href="${CSS.escape(last)}"]`), lit());
+    if (last !== null) bubble(dock.querySelector(`a[href$="${CSS.escape(last)}"]`), lit());
     addEventListener('pagehide', () => sessionStorage.setItem(STORED, lit()?.getAttribute('href') ?? ''));
   } catch {
     // storage is blocked: the glow just appears in place

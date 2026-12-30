@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design - hi, i'm mack!</title>
+  <meta name="description" content="Interface, print, and photography projects by Mack Wozniak.">
+  <meta property="og:title" content="Design - Mack Wozniak">
+  <meta property="og:description" content="Interface, print, and photography projects by Mack Wozniak.">
+  <meta property="og:url" content="https://macc.lol/projects/design/">
+  <meta property="og:image" content="https://macc.lol/img/des255_riso_mid.jpg">
+  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // apply a saved theme before first paint so the page doesn't flash
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) { }
+  </script>
+  <link rel="stylesheet" href="/style.css?v=24f31291">
+  <!-- runs once the page is parsed, but before it is first drawn, so animations start from the right place -->
+  <script src="/script.js?v=278702a2" defer blocking="render"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2230%22 fill=%22%23c4b2f8%22/><text x=%2250%22 y=%2270%22 font-family=%22Archivo,Helvetica,Arial,sans-serif%22 font-weight=%22bold%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22%23231a3d%22>m.</text></svg>">
+</head>
+
+<body>
+  <!-- Built from src/ by build.ts. Edit src/content.ts, not this file. -->
+  
+  <button class="icon-button theme rise" id="theme" type="button" aria-label="Switch theme">
+    <span class="when-light"><svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480.24-117.37q-152.23 0-257.55-105.2Q117.37-327.77 117.37-480q0-132.13 75.55-226.01 75.56-93.88 203.36-124.47 22.15-5.95 37.71-2.43 15.55 3.52 24.87 14.52 9.07 10.24 9.77 25.96.7 15.71-6.59 37.39-6.61 22.28-10.77 44.5-4.16 22.23-4.16 44.8 0 91.3 63.98 155.2 63.97 63.91 155.37 63.91 22.84 0 44.67-3.3 21.83-3.31 42.87-9.4 23.43-7.04 40.03-5.2 16.6 1.83 26.49 11.03 9.87 9.2 12.39 25.39 2.52 16.2-3.43 39.11-30.59 118.13-123.63 194.88-93.05 76.75-225.61 76.75Zm0-68.13q104.22 0 182.23-63.91 78.01-63.92 98.25-149.89-23.09 10.28-49.8 15.3-26.7 5.02-53.55 4.54-114.28-3.11-194.42-82.65-80.15-79.54-83.49-195.26 0-21.85 4.4-47.55 4.4-25.71 16.68-58.8-92.74 27.48-153.77 107.11-61.03 79.63-61.03 176.61 0 122.89 85.81 208.69 85.8 85.81 208.69 85.81Zm-6.39-289.11Z"/></svg></span><span class="when-dark"><svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M573.26-386.62q38.61-38.26 38.61-93.14 0-54.89-38.37-93.5-38.38-38.61-93.26-38.61-54.89 0-93.38 38.37-38.49 38.38-38.49 93.26 0 54.89 38.25 93.38 38.26 38.49 93.14 38.49 54.89 0 93.5-38.25ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-445.93q-14.42 0-24.24-9.88-9.83-9.87-9.83-24.37 0-14.49 9.83-24.19 9.82-9.7 24.24-9.7h100q14.42 0 24.24 9.88 9.83 9.87 9.83 24.37 0 14.49-9.83 24.19-9.82 9.7-24.24 9.7H70Zm720 0q-14.42 0-24.24-9.88-9.83-9.87-9.83-24.37 0-14.49 9.83-24.19 9.82-9.7 24.24-9.7h100q14.42 0 24.24 9.88 9.83 9.87 9.83 24.37 0 14.49-9.83 24.19-9.82 9.7-24.24 9.7H790ZM455.63-765.76q-9.7-9.82-9.7-24.24v-100q0-14.42 9.88-24.24 9.87-9.83 24.37-9.83 14.49 0 24.19 9.83 9.7 9.82 9.7 24.24v100q0 14.42-9.88 24.24-9.87 9.83-24.37 9.83-14.49 0-24.19-9.83Zm0 720q-9.7-9.82-9.7-24.24v-100q0-14.42 9.88-24.24 9.87-9.83 24.37-9.83 14.49 0 24.19 9.83 9.7 9.82 9.7 24.24v100q0 14.42-9.88 24.24-9.87 9.83-24.37 9.83-14.49 0-24.19-9.83Zm-218.5-629.13-57-56q-10.2-10.2-9.82-24.47.37-14.28 9.72-24.61 10.09-10.1 24.25-10.1 14.15 0 24.59 10.2l56.24 57q9.19 10.2 9.19 23.87 0 13.67-9.19 23.37-9.44 9.7-23.61 9.93-14.17.24-24.37-9.19Zm494 494.76-56.24-57q-9.19-10.2-9.19-24.13 0-13.92 9.69-23.61 9.7-10.2 23.49-10.2t23.99 10.2l57 55.76q10.2 10.2 9.82 24.47-.37 14.28-9.72 24.61-10.09 10.1-24.25 10.1-14.15 0-24.59-10.2Zm-56-494.76q-10.2-10.2-10.2-23.99t10.2-23.99l55.76-57q10.2-10.2 24.47-9.82 14.28.37 24.61 9.72 10.1 10.09 10.1 24.25 0 14.15-10.2 24.59l-57 56.24q-9.2 9.19-23.23 9.19-14.04 0-24.51-9.19Zm-495.1 494.86q-10.1-10.09-10.1-24.25 0-14.15 10.2-24.59l57-56.24q10-10.19 23.65-10.19 13.65 0 23.7 10.19 10.59 10.2 10.59 23.99t-10.2 23.99l-55.76 57q-10.2 10.2-24.47 9.82-14.28-.37-24.61-9.72ZM480-480Z"/></svg></span>
+  </button>
+  
+  <nav class="dock rise" aria-label="Main">
+    <a class="logo" href="/" aria-label="Home">MW<span class="dot">.</span></a>
+    <a href="/projects/" aria-current="true">Projects</a><a href="/about/">About</a><a href="/experience/">Experience</a><a href="/hobbies/">Hobbies</a>
+    <a class="dock__contact" href="/#contact">Contact</a>
+  </nav>
+
+  <main>
+    
+  <header class="wrap tabs">
+    <h1 class="unseen">design</h1>
+    <nav aria-label="Kinds of projects">
+      <a href="/projects/websites/">websites</a><a href="/projects/software/">software</a><a href="/projects/smart-home/">smart home</a><a href="/projects/design/" aria-current="page">design</a>
+    </nav>
+  </header>
+  <nav class="dots" aria-label="Projects">
+    <a href="#madebyrox" aria-label="madebyrox Shop Redesign (Figma)"></a><a href="#riso" aria-label="bubble sort → riso"></a><a href="#photography" aria-label="design photography"></a><a href="#calendar" aria-label="calendar studies"></a>
+  </nav>
+  <div class="slides">
+    <article class="slide" id="madebyrox">
+      <div class="slide__text">
+    <h2>madebyrox Shop Redesign (Figma)</h2>
+    <p>Redesigned the shop page from scratch for madebyrox, my friend Landon Roxas's small-batch clothing brand from the Bay, as a side project outside of classes. Put sizes, fit notes, and stock right on each product card, turned sold-out sizes into a text-me-when-it's-back signup, and added a &quot;look inside&quot; section on how each piece is made. Designed for desktop and mobile, then wired both into a clickable prototype.</p>
+    <ul class="tags"><li>Figma</li><li>UI/UX</li><li>Prototyping</li><li>Responsive Design</li><li>E-Commerce</li></ul>
+    
+  </div>
+      <div class="gallery" data-gallery><figure class="shot" style="--ar:1.5094">
+    <button class="zoom" type="button"><img src="/img/madebyrox_desktop_hero.jpg" alt="madebyrox desktop shop: shop the latest drop headline, film-strip photos of both pieces, and a join the text list bar above the nav" width="1600" height="1060" loading="lazy"></button>
+    <figcaption>desktop hero</figcaption>
+  </figure><figure class="shot" style="--ar:0.8000">
+    <button class="zoom" type="button"><img src="/img/madebyrox_cover.jpg" alt="madebyrox shop redesign on desktop and mobile, side by side on a yellow background" width="1000" height="1250" loading="lazy"></button>
+    <figcaption>desktop + mobile</figcaption>
+  </figure><figure class="shot" style="--ar:1.2336">
+    <button class="zoom" type="button"><img src="/img/madebyrox_shop_grid.jpg" alt="madebyrox product grid: product cards with size chips, fit notes, and add-to-bag buttons, next to a text-list signup card" width="1600" height="1297" loading="lazy"></button>
+    <figcaption>sizes and fit notes on every card</figcaption>
+  </figure><figure class="shot" style="--ar:1.5094">
+    <button class="zoom" type="button"><img src="/img/madebyrox_restock.jpg" alt="madebyrox restock modal: size M is sold out, with a phone number field and a text me when it's back button" width="1600" height="1060" loading="lazy"></button>
+    <figcaption>sold-out size → restock text</figcaption>
+  </figure><figure class="shot" style="--ar:1.7212">
+    <button class="zoom" type="button"><img src="/img/madebyrox_mobile_flow.jpg" alt="madebyrox on mobile: browse the drop, pick a size, quick add sheet, and a sold-out size opening the text-me sheet" width="2000" height="1162" loading="lazy"></button>
+    <figcaption>mobile: browse, pick a size, quick add, text me</figcaption>
+  </figure><figure class="shot" style="--ar:1.3699">
+    <button class="zoom" type="button"><img src="/img/madebyrox_look_inside.jpg" alt="madebyrox look inside section: inside-out camo shorts with numbered hotspots on the pocket lining, seams, and fabric" width="1600" height="1168" loading="lazy"></button>
+    <figcaption>&quot;look inside,&quot; how it's made</figcaption>
+  </figure></div>
+    </article><article class="slide slide--stacked" id="riso">
+      <div class="slide__text">
+    <h2>bubble sort → riso</h2>
+    <p>creative coding for DES255. a p5.js sketch runs bubble sort on a grid of circles and captures 6 key moments as letter-size risograph prints in blue and fluorescent pink. the grid sketch uses ml5 hand tracking: squares grow under your hand, and pinching and twisting shifts their hue. everythingtome, a third sketch, lets you move Matter.js physics objects by hand through webcam tracking.</p>
+    <ul class="tags"><li>p5.js</li><li>ml5.js</li><li>Matter.js</li><li>Risograph</li><li>DES255</li></ul>
+    
+  </div>
+      <div class="strip" data-gallery style="--sum:2.5455"><figure class="shot" style="--ar:0.7727">
+    <button class="zoom" type="button"><img src="/img/des255_riso_start.jpg" alt="Risograph print: shuffled blue and pink circles before the sort starts" width="850" height="1100" loading="lazy"></button>
+    <figcaption>initial state</figcaption>
+  </figure><figure class="shot" style="--ar:0.7727">
+    <button class="zoom" type="button"><img src="/img/des255_riso_sorted.jpg" alt="Risograph print: circles sorted from small blue to large pink" width="850" height="1100" loading="lazy"></button>
+    <figcaption>sorted</figcaption>
+  </figure><figure class="shot" style="--ar:1.0000">
+    <button class="zoom" type="button"><img src="/img/des255_grid.jpg" alt="A 24 by 24 grid of red, orange, and green squares of varying size" width="900" height="900" loading="lazy"></button>
+    <figcaption>hand-tracked grid</figcaption>
+  </figure></div>
+    </article><article class="slide" id="photography">
+      <div class="slide__text">
+    <h2>design photography</h2>
+    <p>a collection of photos from my DES160 design photography course, exploring architecture, portraiture, form studies, and still life.</p>
+    <ul class="tags"><li>Photography</li><li>Design</li><li>DES160</li></ul>
+    
+  </div>
+      <div class="gallery" data-gallery><figure class="shot" style="--ar:1.3333">
+    <button class="zoom" type="button"><img src="/img/p1_architecture.jpg" alt="Light &amp; Shadow - beach coastline study" width="1800" height="1350" loading="lazy"></button>
+    <figcaption>Light &amp; Shadow</figcaption>
+  </figure><figure class="shot" style="--ar:1.3333">
+    <button class="zoom" type="button"><img src="/img/p3_sculpture.jpg" alt="Form, Image &amp; Type - paper form study on black" width="1800" height="1350" loading="lazy"></button>
+    <figcaption>Form, Image &amp; Type</figcaption>
+  </figure><figure class="shot" style="--ar:0.7500">
+    <button class="zoom" type="button"><img src="/img/p4_still_life.jpg" alt="Studio &amp; Location - kitchen objects composition" width="1350" height="1800" loading="lazy"></button>
+    <figcaption>Studio &amp; Location</figcaption>
+  </figure><figure class="shot" style="--ar:1.0000">
+    <button class="zoom" type="button"><img src="/img/p2_angle_1.jpg" alt="Angle &amp; Level - granite steps corner perspective" width="1400" height="1400" loading="lazy"></button><button class="zoom" type="button"><img src="/img/p2_angle_2.jpg" alt="Angle &amp; Level - granite steps angular composition" width="1400" height="1400" loading="lazy"></button><button class="zoom" type="button"><img src="/img/p2_angle_3.jpg" alt="Angle &amp; Level - granite steps overhead view" width="1400" height="1400" loading="lazy"></button>
+    <figcaption>Angle &amp; Level</figcaption>
+  </figure></div>
+    </article><article class="slide slide--stacked" id="calendar">
+      <div class="slide__text">
+    <h2>calendar studies</h2>
+    <p>my first project for DES208. i marked the days of a month as circles, squares, and triangles on a grid, gave one day more weight (march 14, my birthday, and december 25, christmas), then set the full month as a typographic calendar for march 2026. also pictured: an in-class monogram exercise built from my initials.</p>
+    <ul class="tags"><li>InDesign</li><li>Illustrator</li><li>Typography</li><li>DES208</li></ul>
+    
+  </div>
+      <div class="strip" data-gallery style="--sum:2.9631"><figure class="shot" style="--ar:0.7715">
+    <button class="zoom" type="button"><img src="/img/des208_birthday.jpg" alt="Calendar study: march as a grid of circles, march 14 enlarged" width="395" height="512" loading="lazy"></button>
+    <figcaption>march 14</figcaption>
+  </figure><figure class="shot" style="--ar:0.7715">
+    <button class="zoom" type="button"><img src="/img/des208_christmas.jpg" alt="Calendar study: december as a grid of triangles, december 25 enlarged" width="395" height="512" loading="lazy"></button>
+    <figcaption>december 25</figcaption>
+  </figure><figure class="shot" style="--ar:0.7734">
+    <button class="zoom" type="button"><img src="/img/des208_march.jpg" alt="Typographic calendar for march 2026" width="396" height="512" loading="lazy"></button>
+    <figcaption>march 2026</figcaption>
+  </figure><figure class="shot" style="--ar:0.6467">
+    <button class="zoom" type="button"><img src="/img/des208_monogram.png" alt="Monogram exercise built from the letters m, s, and w" width="776" height="1200" loading="lazy"></button>
+    <figcaption>monogram</figcaption>
+  </figure></div>
+    </article>
+  </div>
+  
+  <dialog class="viewer" id="viewer" aria-label="Photo viewer">
+    <figure>
+      <img alt="">
+      <figcaption><strong></strong> <span></span></figcaption>
+    </figure>
+    <button class="icon-button viewer__close" type="button" data-action="close" aria-label="Close"><svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-432.26 272.87-225.13q-10.2 10.2-23.87 10.2-13.67 0-23.87-10.2-10.2-10.2-10.2-23.87 0-13.67 10.2-23.87L432.26-480 225.13-687.13q-10.2-10.2-10.2-23.87 0-13.67 10.2-23.87 10.2-10.2 23.87-10.2 13.67 0 23.87 10.2L480-527.74l207.13-207.13q10.2-10.2 23.87-10.2 13.67 0 23.87 10.2 10.2 10.2 10.2 23.87 0 13.67-10.2 23.87L527.74-480l207.13 207.13q10.2 10.2 10.2 23.87 0 13.67-10.2 23.87-10.2 10.2-23.87 10.2-13.67 0-23.87-10.2L480-432.26Z"/></svg></button>
+    <button class="icon-button viewer__prev" type="button" data-action="prev" aria-label="Previous photo"><svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m411.74-481 174.13 174.13q10.2 10.2 9.7 23.87-.5 13.67-10.7 23.87-10.2 10.2-24.37 10.2-14.17 0-24.37-10.2L338.37-456.89q-5.48-5.48-7.96-11.44-2.48-5.95-2.48-12.67t2.48-12.67q2.48-5.96 7.96-11.44l198.76-198.76q10.2-10.2 24.37-10.2 14.17 0 24.37 10.2 10.2 10.2 10.2 24.37 0 14.17-10.2 24.37L411.74-481Z"/></svg></button>
+    <button class="icon-button viewer__next" type="button" data-action="next" aria-label="Next photo"><svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M524.26-481 350.13-655.13q-10.2-10.2-9.7-23.87.5-13.67 10.7-23.87 10.2-10.2 24.37-10.2 14.17 0 24.37 10.2l197.76 197.76q5.48 5.48 7.96 11.44 2.48 5.95 2.48 12.67t-2.48 12.67q-2.48 5.96-7.96 11.44L398.87-258.13q-10.2 10.2-23.87 9.7-13.67-.5-23.87-10.7-10.2-10.2-10.2-24.37 0-14.17 10.2-24.37L524.26-481Z"/></svg></button>
+  </dialog>
+    
+  </main>
+
+</body>
+
+</html>

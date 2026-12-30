@@ -150,9 +150,11 @@ a { color: var(--accent-text); text-underline-offset: 0.2em; }
   .button--filled:hover { background: color-mix(in srgb, var(--accent), var(--on-accent) 12%); }
   .icon-button:hover { background: var(--tint); color: var(--on-tint); }
   .zoom:hover img { opacity: 0.88; }
+  .categories a:hover { background: var(--tint); color: var(--on-tint); }
+  .tabs a:not([aria-current]):hover { color: var(--ink); }
 }
 
-.button:active, .icon-button:active { transform: scale(0.97); }
+.button:active, .icon-button:active, .categories a:active, .tabs a:active { transform: scale(0.97); }
 
 /* ---- Dock: the site's navigation, floating at the bottom center ---- */
 
@@ -195,7 +197,7 @@ a { color: var(--accent-text); text-underline-offset: 0.2em; }
 }
 
 .dock a[aria-current='location'],
-.dock:not(:has([aria-current='location'])) a[aria-current='page'] {
+.dock:not(:has([aria-current='location'])) a[aria-current] {
   color: var(--on-tint);
   &::before { opacity: 1; }
 }
@@ -296,46 +298,94 @@ figcaption {
 
 .sub { margin-top: 16px; color: var(--muted); font-size: 0.875rem; text-wrap: balance; }
 
-/* ---- Projects: a 12-column grid of cards ---- */
+/* ---- Projects: the categories ---- */
+
+.categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-bottom: 56px; }
+
+.categories a {
+  padding: 10px;
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+/* tall enough to see what it is, short enough that every button fits on the screen */
+.categories img { width: 100%; height: clamp(180px, 100svh - 460px, 400px); border-radius: var(--media-radius); object-fit: cover; object-position: 100% 0; }
+.categories span { display: block; padding: 12px 8px 6px; }
+
+/* tall and not so wide, like a tablet: four in a row would squeeze the pictures into strips */
+@media (max-width: 960px) and (min-height: 800px) {
+  .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .categories img { height: clamp(150px, (100svh - 500px) / 2, 400px); }
+}
+
+/* the same buttons, small, on top of each category's page */
+.tabs { position: relative; z-index: 1; padding-block: 20px; background: var(--bg); } /* cards slide away under it */
+.tabs nav { display: flex; gap: 4px; margin-left: -14px; }
+
+.tabs a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tabs a[aria-current] { background: var(--tint); color: var(--on-tint); }
+
+/* ---- One project at a time ----
+   The cards lie on top of each other and slides.ts moves between them. With the category buttons above
+   and the dock below, one card fills the screen: --screen is its height, and --room what that leaves
+   for its pictures. If a card needs more than that, the page scrolls. */
 
 .intro { color: var(--muted); }
 
-.work {
+main:has(.slides) { overflow-x: clip; } /* cards leave past the edge of the screen */
+
+.slides {
+  --screen: max(438px, 100svh - 162px);
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
+  max-width: 1160px;
+  margin: 0 auto 78px; /* clear of the dock */
+  padding-inline: 40px;
+  isolation: isolate;
 }
 
-.span-4 { grid-column: span 4; }
-.span-5 { grid-column: span 5; }
-.span-6 { grid-column: span 6; }
-.span-7 { grid-column: span 7; }
-.span-12 { grid-column: span 12; }
+.deck { touch-action: pan-y pinch-zoom; }
+.deck > .slide { grid-area: 1 / 1; box-shadow: 0 0 0 10px var(--bg); } /* a gap around the card that is passing over another */
+.deck > .slide[inert] { visibility: hidden; }
 
-/* text sits at the top and pictures at the bottom, so neighbors line up at both ends */
-.card {
+.slide {
+  --room: calc(var(--screen) - 80px);
   display: grid;
-  gap: 24px;
-  align-content: space-between;
-  padding: 28px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: center;
+  min-height: var(--screen);
+  scroll-margin-top: 200px; /* a link to a project keeps the category buttons in view */
+  padding: 40px;
   border-radius: var(--card-radius);
   background: var(--surface);
-  font-size: 1rem;
 }
 
-.card__text { display: grid; gap: 12px; align-content: start; }
+.slide__text { display: grid; gap: 16px; justify-items: start; }
+.slide h2 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); }
 
-.card--split {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: 40px;
-  align-items: center;
-}
+/* a long row of pictures goes under the text, with the card's whole width */
+.slide--stacked { --room: calc(var(--screen) - 330px); grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: center; }
+.slide--stacked .slide__text { max-width: 84ch; }
+.slide--stacked .strip { justify-self: start; }
 
-.card--code { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-content: start; }
-
-.card--client { padding: 12px 12px 24px; gap: 20px; align-content: start; }
-.card--client > img { border-radius: var(--media-radius); }
-.card--client .card__text { padding-inline: 12px; }
+.slide--text { grid-template-columns: minmax(0, 52ch); justify-content: center; font-size: 1.25rem; }
+.slide--text h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
 
 .zoom {
   display: block;
@@ -350,20 +400,29 @@ figcaption {
 
 .zoom img { width: 100%; }
 
-/* each picture takes width in proportion to its shape, so the row shares one height */
-.strip { display: flex; gap: 12px; }
-.strip > .shot { flex: var(--ar) 1 0; min-width: 0; }
+/* each picture takes width in proportion to its shape, so the row shares one height: at most --room */
+.strip { display: flex; gap: 12px; justify-self: center; width: 100%; max-width: calc(var(--room) * var(--sum)); }
+.strip > .shot { flex: calc(var(--ar) * 10) 1 0; min-width: 0; } /* x10: shares under 1 wouldn't fill the row */
+.strip:has(figcaption) { max-width: calc((var(--room) - 40px) * var(--sum)); }
 
-/* one big photo over a row of thumbnails */
-.gallery { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+/* one big photo over a row of thumbnails, 1.2 times as wide as it is high */
+.gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  justify-self: center;
+  width: 100%;
+  max-width: calc(var(--room) * 1.2);
+}
 .gallery .shot { display: contents; }
 .gallery .shot:first-child .zoom { grid-column: 1 / -1; }
 .gallery .zoom img { aspect-ratio: 4 / 3; object-fit: cover; }
 .gallery .shot:first-child .zoom img { aspect-ratio: 3 / 2; }
-.span-6 .gallery .shot:first-child .zoom img { aspect-ratio: 16 / 9; }
 .gallery .shot:not(:first-child) .zoom { border-radius: 10px; }
 
-.gallery figcaption {
+/* only for screen readers (and the viewer) */
+.unseen, .gallery figcaption {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -373,12 +432,46 @@ figcaption {
   white-space: nowrap;
 }
 
-/* the phone screenshot runs off the bottom of its card; the viewer shows all of it */
-.card--phone { grid-template-rows: auto minmax(360px, 1fr); padding-bottom: 0; }
-.phone { position: relative; overflow: hidden; }
-.phone .shot { position: absolute; inset: 0; width: min(100%, 300px); margin-inline: auto; }
-.phone .zoom { border-radius: var(--card-radius) var(--card-radius) 0 0; }
-.phone .zoom:focus-visible { outline-offset: -3px; }
+/* one dot per project; the link around each is big enough to tap */
+.dots { display: flex; }
+.dots a { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; }
+.dots a::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--muted); }
+.dots a[aria-current]::before { width: 10px; height: 10px; background: var(--accent-text); }
+
+@media (min-width: 961px) {
+  .tabs { height: 84px; }
+  .dots { position: fixed; top: 50%; right: 8px; flex-direction: column; translate: 0 -50%; }
+}
+
+/* less room: smaller text, and more of the width for it */
+@media (min-width: 961px) and ((max-width: 1160px) or (max-height: 740px)) {
+  .slide { --room: calc(var(--screen) - 56px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 28px; font-size: 0.9375rem; }
+  .slide--stacked { --room: calc(var(--screen) - 268px); grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .slide--text { grid-template-columns: minmax(0, 52ch); font-size: 1.125rem; }
+  .slide h2 { font-size: 1.625rem; }
+  .slide__text { gap: 12px; }
+}
+
+@media (max-width: 960px) {
+  .dots { justify-content: center; padding-bottom: 12px; }
+
+  .slides { --screen: max(380px, 100svh - 218px); padding-inline: max(20px, (100% - 600px) / 2); }
+
+  .slide, .slide--stacked {
+    --room: 30svh;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-content: start;
+    padding: 20px;
+    font-size: 0.9375rem;
+  }
+
+  .slide > :is(.strip, .gallery) { order: -1; } /* pictures on top */
+  .slide__text { gap: 12px; }
+  .slide h2 { font-size: 1.375rem; }
+  .slide--text { align-content: center; font-size: 1.0625rem; }
+  .strip { gap: 8px; }
+}
 
 /* ---- Sections: heading left, content right ---- */
 
@@ -479,13 +572,6 @@ figcaption {
 
   .side { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 48px; }
   .side__head { position: static; }
-
-  .card--split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .card--code { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-}
-
-@media (max-width: 760px) {
-  .span-4, .span-5, .span-6, .span-7 { grid-column: span 12; }
 }
 
 @media (max-width: 640px) {
@@ -495,6 +581,14 @@ figcaption {
 
   h1 { font-size: clamp(2.5rem, 13vw, 4rem); }
   .page-head { padding-top: 56px; } /* below the theme button */
+  .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .categories a { padding: 8px; font-size: 1.125rem; }
+  .categories img { height: clamp(96px, (100svh - 430px) / 2, 240px); }
+  .categories span { padding: 8px 6px 4px; }
+
+  .tabs { padding-block: 56px 4px; }
+  .tabs nav { justify-content: center; gap: 0; margin-inline: -12px; }
+  .tabs a { padding: 10px clamp(8px, 2.8vw, 14px); font-size: clamp(0.875rem, 3.8vw, 1rem); }
 
   .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: center; justify-items: center; padding-block: 24px 80px; text-align: center; }
   .hero h1 { margin-left: 0; font-size: min(5.5rem, 23.5vw); }
@@ -504,11 +598,6 @@ figcaption {
   /* the print takes whatever height is left, so the page fits any phone (500px is everything else) */
   .hero__print { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; justify-self: center; width: clamp(104px, calc((100svh - 500px) * 0.773), 52vw); }
   .hero__print figcaption { font-size: 0.75rem; white-space: nowrap; }
-
-  .card { padding: 20px; }
-  .card--client { padding: 12px 12px 20px; }
-  .card--phone { padding-bottom: 0; }
-  .strip { gap: 8px; }
 
   .stats { grid-template-columns: 1fr 1fr; }
   .entries > li { grid-template-columns: minmax(0, 1fr); }
@@ -544,29 +633,30 @@ figcaption {
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .button, .icon-button, .dock a, .directory a { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+  .button, .icon-button, .dock a, .directory a, .categories a, .tabs a { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
 
   /* Going from page to page: the old page fades out, then the new one settles in. They take turns,
-     so two titles never show at once. The dock and theme button don't move; only the glow does (dock.ts). */
+     so two titles never show at once. The dock, theme button and category buttons don't move; only the glow does (dock.ts). */
   @view-transition { navigation: auto; }
 
   :root:not([data-morph]) {
     .dock { view-transition-name: dock; }
     .theme { view-transition-name: theme; }
+    .tabs { view-transition-name: tabs; }
 
     &::view-transition { background: var(--bg); }
     &::view-transition-old(root) { animation: page-out 0.09s ease-in both; mix-blend-mode: normal; }
     &::view-transition-new(root) { animation: rise 0.26s cubic-bezier(0.2, 0, 0, 1) 0.08s both; mix-blend-mode: normal; }
 
-    &::view-transition-group(dock), &::view-transition-group(theme),
-    &::view-transition-new(dock), &::view-transition-new(theme) { animation: none; }
-    &::view-transition-old(dock), &::view-transition-old(theme) { display: none; }
+    &::view-transition-group(dock), &::view-transition-group(theme), &::view-transition-group(tabs),
+    &::view-transition-new(dock), &::view-transition-new(theme), &::view-transition-new(tabs) { animation: none; }
+    &::view-transition-old(dock), &::view-transition-old(theme), &::view-transition-old(tabs) { display: none; }
   }
 
   @keyframes page-out { to { opacity: 0; } }
 
   @supports (animation-timeline: view()) {
-    .card, .stats {
+    .stats {
       animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0 entry 180px;
