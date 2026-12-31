@@ -9,7 +9,7 @@
   <meta property="og:title" content="Design - Mack Wozniak">
   <meta property="og:description" content="Interface, print, and photography projects by Mack Wozniak.">
   <meta property="og:url" content="https://macc.lol/projects/design/">
-  <meta property="og:image" content="https://macc.lol/img/des255_riso_mid.jpg">
+  <meta property="og:image" content="https://macc.lol/img/des255_riso_sorted.jpg">
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -19,9 +19,9 @@
       if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
     } catch (e) { }
   </script>
-  <link rel="stylesheet" href="/style.css?v=24f31291">
+  <link rel="stylesheet" href="/style.css?v=f902ec63">
   <!-- runs once the page is parsed, but before it is first drawn, so animations start from the right place -->
-  <script src="/script.js?v=278702a2" defer blocking="render"></script>
+  <script src="/script.js?v=9911e19f" defer blocking="render"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2230%22 fill=%22%23c4b2f8%22/><text x=%2250%22 y=%2270%22 font-family=%22Archivo,Helvetica,Arial,sans-serif%22 font-weight=%22bold%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22%23231a3d%22>m.</text></svg>">
 </head>
 
@@ -47,7 +47,7 @@
     </nav>
   </header>
   <nav class="dots" aria-label="Projects">
-    <a href="#madebyrox" aria-label="madebyrox Shop Redesign (Figma)"></a><a href="#riso" aria-label="bubble sort → riso"></a><a href="#photography" aria-label="design photography"></a><a href="#calendar" aria-label="calendar studies"></a>
+    <a href="#madebyrox" aria-label="madebyrox Shop Redesign (Figma)"></a><a href="#lollapalooza" aria-label="lollapalooza poster"></a><a href="#riso" aria-label="bubble sort → riso"></a><a href="#six-prints" aria-label="bubble sort, six ways"></a><a href="#box-lid" aria-label="bubble sort box lid"></a><a href="#sketches" aria-label="hand-tracked sketches"></a><a href="#photography" aria-label="design photography"></a><a href="#calendar" aria-label="calendar studies"></a><a href="#process-book" aria-label="typography process book"></a>
   </nav>
   <div class="slides">
     <article class="slide" id="madebyrox">
@@ -76,22 +76,90 @@
     <button class="zoom" type="button"><img src="/img/madebyrox_look_inside.jpg" alt="madebyrox look inside section: inside-out camo shorts with numbered hotspots on the pocket lining, seams, and fabric" width="1600" height="1168" loading="lazy"></button>
     <figcaption>&quot;look inside,&quot; how it's made</figcaption>
   </figure></div>
+    </article><article class="slide" id="lollapalooza">
+      <div class="slide__text">
+    <h2>lollapalooza poster</h2>
+    <p>my final project for DES208. the shapes from my calendar studies became the festival dates: circles for the rest of july, triangles for july 30 and 31, and squares for august 1 and 2. it started as black and white type, then i added color and a photo of the crowd by Killian Young.</p>
+    <ul class="tags"><li>InDesign</li><li>Typography</li><li>Poster Design</li><li>DES208</li></ul>
+    
+  </div>
+      <div class="strip" data-gallery style="--sum:1.2945"><figure class="shot" style="--ar:0.6472">
+    <button class="zoom" type="button"><img src="/img/des208_lolla_final.jpg" alt="Lollapalooza poster: big white type and a calendar of circles, triangles, and squares over a photo of the crowd" width="1200" height="1854" loading="lazy"></button>
+    <figcaption>final</figcaption>
+  </figure><figure class="shot" style="--ar:0.6472">
+    <button class="zoom" type="button"><img src="/img/des208_lolla_type.jpg" alt="Black and white draft: the word lollapalooza woven through a calendar of gray circles" width="1200" height="1854" loading="lazy"></button>
+    <figcaption>type only</figcaption>
+  </figure></div>
     </article><article class="slide slide--stacked" id="riso">
       <div class="slide__text">
     <h2>bubble sort → riso</h2>
-    <p>creative coding for DES255. a p5.js sketch runs bubble sort on a grid of circles and captures 6 key moments as letter-size risograph prints in blue and fluorescent pink. the grid sketch uses ml5 hand tracking: squares grow under your hand, and pinching and twisting shifts their hue. everythingtome, a third sketch, lets you move Matter.js physics objects by hand through webcam tracking.</p>
-    <ul class="tags"><li>p5.js</li><li>ml5.js</li><li>Matter.js</li><li>Risograph</li><li>DES255</li></ul>
+    <p>creative coding for DES255. a p5.js sketch runs bubble sort on a grid of circles and captures 6 key moments as letter-size risograph prints in blue and fluorescent pink.</p>
+    <ul class="tags"><li>p5.js</li><li>Risograph</li><li>DES255</li></ul>
     
   </div>
-      <div class="strip" data-gallery style="--sum:2.5455"><figure class="shot" style="--ar:0.7727">
+      <div class="strip" data-gallery style="--sum:2.3182"><figure class="shot" style="--ar:0.7727">
     <button class="zoom" type="button"><img src="/img/des255_riso_start.jpg" alt="Risograph print: shuffled blue and pink circles before the sort starts" width="850" height="1100" loading="lazy"></button>
     <figcaption>initial state</figcaption>
   </figure><figure class="shot" style="--ar:0.7727">
+    <button class="zoom" type="button"><img src="/img/des255_riso_mid.jpg" alt="Risograph print: the sort midway through, with the largest pink circles already at the bottom" width="850" height="1100" loading="lazy"></button>
+    <figcaption>midway</figcaption>
+  </figure><figure class="shot" style="--ar:0.7727">
     <button class="zoom" type="button"><img src="/img/des255_riso_sorted.jpg" alt="Risograph print: circles sorted from small blue to large pink" width="850" height="1100" loading="lazy"></button>
     <figcaption>sorted</figcaption>
-  </figure><figure class="shot" style="--ar:1.0000">
+  </figure></div>
+    </article><article class="slide slide--stacked" id="six-prints">
+      <div class="slide__text">
+    <h2>bubble sort, six ways</h2>
+    <p>where the riso prints went next. for DES255 i drew bubble sort six ways, each made for a different kind of printing. every mark comes from the sort: streaks for the moves, arcs for the hops, a dot for each comparison, and rings for the swaps.</p>
+    <ul class="tags"><li>p5.js</li><li>Risograph</li><li>Pen Plotter</li><li>Large Format</li><li>DES255</li></ul>
+    
+  </div>
+      <div class="strip" data-gallery style="--sum:3.9825"><figure class="shot" style="--ar:0.6471">
+    <button class="zoom" type="button"><img src="/img/des255_print_riso.jpg" alt="Rows of circles from small blue to large pink, with faded streaks behind them for every move of the sort" width="1100" height="1700" loading="lazy"></button>
+    <figcaption>risograph</figcaption>
+  </figure><figure class="shot" style="--ar:0.6471">
+    <button class="zoom" type="button"><img src="/img/des255_print_plotter.jpg" alt="Thin black arcs along a line of circles, one for each hop a circle made while sorting" width="1100" height="1700" loading="lazy"></button>
+    <figcaption>pen plotter</figcaption>
+  </figure><figure class="shot" style="--ar:0.6667">
+    <button class="zoom" type="button"><img src="/img/des255_print_alphabet.jpg" alt="A shuffled alphabet sorting itself back to A to Z, one row per pass, in rainbow colors" width="1100" height="1650" loading="lazy"></button>
+    <figcaption>large format</figcaption>
+  </figure><figure class="shot" style="--ar:0.6471">
+    <button class="zoom" type="button"><img src="/img/des255_print_digital.jpg" alt="A triangle of colored dots, one row per pass and one dot per comparison" width="1100" height="1700" loading="lazy"></button>
+    <figcaption>digital</figcaption>
+  </figure><figure class="shot" style="--ar:0.7276">
+    <button class="zoom" type="button"><img src="/img/des255_print_scanner.jpg" alt="Scanned collage of cut-out number tiles in rows, black where a number moved, over a lined background" width="900" height="1237" loading="lazy"></button>
+    <figcaption>scanner</figcaption>
+  </figure><figure class="shot" style="--ar:0.6471">
+    <button class="zoom" type="button"><img src="/img/des255_print_mixed.jpg" alt="Blue to pink circles with thin black rings drawn over them, one set of rings per circle" width="1100" height="1700" loading="lazy"></button>
+    <figcaption>riso + plotter</figcaption>
+  </figure></div>
+    </article><article class="slide" id="box-lid">
+      <div class="slide__text">
+    <h2>bubble sort box lid</h2>
+    <p>a box lid for DES255, drawn for the laser cutter. each circle is engraved, with a thin ring around it for every swap it was in, so the busiest ones look like tree rings. the second design engraves each pass of the sort a little lighter than the one before.</p>
+    <ul class="tags"><li>JavaScript</li><li>Illustrator</li><li>Laser Cutting</li><li>DES255</li></ul>
+    
+  </div>
+      <div class="strip" data-gallery style="--sum:1.2796"><figure class="shot" style="--ar:0.6325">
+    <button class="zoom" type="button"><img src="/img/des255_lid.jpg" alt="Line drawing of a box lid titled bubble sort, with twenty circles ringed like tree trunks" width="1100" height="1739" loading="lazy"></button>
+    <figcaption>lid</figcaption>
+  </figure><figure class="shot" style="--ar:0.6471">
+    <button class="zoom" type="button"><img src="/img/des255_relief.jpg" alt="Rows of circles going from shuffled to sorted, fading from black to light gray" width="1100" height="1700" loading="lazy"></button>
+    <figcaption>second design</figcaption>
+  </figure></div>
+    </article><article class="slide slide--stacked" id="sketches">
+      <div class="slide__text">
+    <h2>hand-tracked sketches</h2>
+    <p>two p5.js sketches for DES255 that you control with your hand through a webcam. in the grid, squares grow under your hand, and pinching and twisting shifts their hue. everythingtome, based on a porter robinson concert visual, drops little &lt;3s that you can pinch and drag around while you type.</p>
+    <ul class="tags"><li>p5.js</li><li>ml5.js</li><li>MediaPipe</li><li>Matter.js</li><li>DES255</li></ul>
+    <a class="text-link" href="https://github.com/macc14/everythingtome" target="_blank" rel="noopener">View Repository <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M651.61-647.96 267.78-263.89q-10.43 10.19-23.99 10.19-13.55 0-23.75-10.43-10.43-10.44-10.43-23.99 0-13.55 10.43-23.99l383.83-383.82H265.91q-14.66 0-24.48-9.88-9.82-9.87-9.82-24.37 0-14.49 9.82-24.19 9.82-9.7 24.48-9.7h420q14.43 0 24.25 9.83 9.82 9.82 9.82 24.24v420q0 14.42-9.87 24.24-9.87 9.83-24.49 9.83t-24.32-9.83q-9.69-9.82-9.69-24.24v-337.96Z"/></svg></a>
+  </div>
+      <div class="strip" data-gallery style="--sum:2.6000"><figure class="shot" style="--ar:1.0000">
     <button class="zoom" type="button"><img src="/img/des255_grid.jpg" alt="A 24 by 24 grid of red, orange, and green squares of varying size" width="900" height="900" loading="lazy"></button>
-    <figcaption>hand-tracked grid</figcaption>
+    <figcaption>grid</figcaption>
+  </figure><figure class="shot" style="--ar:1.6000">
+    <button class="zoom" type="button"><img src="/img/des255_hearts.jpg" alt="The words hi, i'm mack! in glowing white on dark purple, with small &lt;3s falling and piling up at the bottom" width="1280" height="800" loading="lazy"></button>
+    <figcaption>everythingtome</figcaption>
   </figure></div>
     </article><article class="slide" id="photography">
       <div class="slide__text">
@@ -132,6 +200,26 @@
   </figure><figure class="shot" style="--ar:0.6467">
     <button class="zoom" type="button"><img src="/img/des208_monogram.png" alt="Monogram exercise built from the letters m, s, and w" width="776" height="1200" loading="lazy"></button>
     <figcaption>monogram</figcaption>
+  </figure></div>
+    </article><article class="slide slide--stacked" id="process-book">
+      <div class="slide__text">
+    <h2>typography process book</h2>
+    <p>my work from DES208, laid out as one book in InDesign. next to the calendars and the poster, it has my initials set in helvetica, baskerville, and futura with their parts labeled, a résumé set from sample text, and studies of how leading, column width, and alignment change a paragraph.</p>
+    <ul class="tags"><li>InDesign</li><li>Typography</li><li>Layout</li><li>DES208</li></ul>
+    
+  </div>
+      <div class="strip" data-gallery style="--sum:3.0918"><figure class="shot" style="--ar:0.7729">
+    <button class="zoom" type="button"><img src="/img/des208_book_cover.jpg" alt="Book cover: a circle, a square, and a triangle above the title Typography 1: Form" width="800" height="1035" loading="lazy"></button>
+    <figcaption>cover</figcaption>
+  </figure><figure class="shot" style="--ar:0.7729">
+    <button class="zoom" type="button"><img src="/img/des208_book_anatomy.jpg" alt="The letters m, S, and w in three typefaces, with the stem, serif, and arm labeled in red" width="800" height="1035" loading="lazy"></button>
+    <figcaption>type anatomy</figcaption>
+  </figure><figure class="shot" style="--ar:0.7729">
+    <button class="zoom" type="button"><img src="/img/des208_book_resume.jpg" alt="A résumé for a made-up designer, set in two columns of small type" width="800" height="1035" loading="lazy"></button>
+    <figcaption>résumé</figcaption>
+  </figure><figure class="shot" style="--ar:0.7729">
+    <button class="zoom" type="button"><img src="/img/des208_book_paragraphs.jpg" alt="A text about Lollapalooza in two narrow, staggered columns of light type" width="800" height="1035" loading="lazy"></button>
+    <figcaption>paragraph study</figcaption>
   </figure></div>
     </article>
   </div>

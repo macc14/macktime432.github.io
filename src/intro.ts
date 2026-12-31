@@ -1,8 +1,8 @@
 // The opening: the print in the hero starts out shuffled, sorts itself, and settles into the page.
 //
 // This replays the real bubble sort behind the DES255 prints. SHUFFLED is the order of the circles
-// in the "initial state" print, and 292 comparisons later they are in the order of the hero print,
-// so the drawing lines up with the picture it turns into.
+// in the "initial state" print. The last pair trades places on comparison 603, which leaves them in
+// the order of the "sorted" print, so the drawing lines up with the picture it turns into.
 
 // prettier-ignore
 const SHUFFLED = [
@@ -13,7 +13,7 @@ const SHUFFLED = [
   23, 11, 20, 35, 32,  0,
   31, 10, 18, 24,  8, 17,
 ];
-const COMPARISONS = 292;
+const COMPARISONS = 603;
 
 // the print, in its own pixels
 const WIDTH = 850;
@@ -26,7 +26,7 @@ const ROWS = [185, 335.5, 486, 636, 786.5, 937];
 const POP = 320;
 const POP_STAGGER = 9;
 const SORT_START = 420;
-const SORT = 1350;
+const SORT = 1900;
 const SETTLE = 800;
 
 const clamp = (value: number): number => Math.min(1, Math.max(0, value));

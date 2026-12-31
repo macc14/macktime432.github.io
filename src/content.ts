@@ -86,7 +86,7 @@ export const meta = {
   shareDescription:
     'Computer science + design student at UIC. Software engineering, UI/UX and product design, IT and systems.',
   url: 'https://macc.lol/',
-  image: 'https://macc.lol/img/des255_riso_mid.jpg',
+  image: 'https://macc.lol/img/des255_riso_sorted.jpg',
 };
 
 export const hero: {
@@ -100,7 +100,7 @@ export const hero: {
   sub: 'cs/des @ uic, ui/ux, it + systems integration',
   print: shot(
     'bubble sort → riso, DES255',
-    photo('des255_riso_mid.jpg', 850, 1100, 'Risograph print of a bubble sort midway through, blue and pink circles on cream paper'),
+    photo('des255_riso_sorted.jpg', 850, 1100, 'Risograph print of a finished bubble sort, circles on cream paper from small and blue to large and pink'),
   ),
 };
 
@@ -344,7 +344,7 @@ export const projects: { title: string; intro: string; categories: Category[] } 
       nav: 'Design',
       title: 'design',
       description: 'Interface, print, and photography projects by Mack Wozniak.',
-      cover: photo('des255_riso_sorted.jpg', 850, 1100, ''),
+      cover: photo('des255_riso_mid.jpg', 850, 1100, ''),
       list: [
         {
           id: 'madebyrox',
@@ -380,14 +380,59 @@ export const projects: { title: string; intro: string; categories: Category[] } 
           ],
         },
         {
+          id: 'lollapalooza',
+          title: 'lollapalooza poster',
+          text: 'my final project for DES208. the shapes from my calendar studies became the festival dates: circles for the rest of july, triangles for july 30 and 31, and squares for august 1 and 2. it started as black and white type, then i added color and a photo of the crowd by Killian Young.',
+          tags: ['InDesign', 'Typography', 'Poster Design', 'DES208'],
+          shots: [
+            shot('final', photo('des208_lolla_final.jpg', 1200, 1854, 'Lollapalooza poster: big white type and a calendar of circles, triangles, and squares over a photo of the crowd')),
+            shot('type only', photo('des208_lolla_type.jpg', 1200, 1854, 'Black and white draft: the word lollapalooza woven through a calendar of gray circles')),
+          ],
+        },
+        {
           id: 'riso',
           title: 'bubble sort → riso',
-          text: 'creative coding for DES255. a p5.js sketch runs bubble sort on a grid of circles and captures 6 key moments as letter-size risograph prints in blue and fluorescent pink. the grid sketch uses ml5 hand tracking: squares grow under your hand, and pinching and twisting shifts their hue. everythingtome, a third sketch, lets you move Matter.js physics objects by hand through webcam tracking.',
-          tags: ['p5.js', 'ml5.js', 'Matter.js', 'Risograph', 'DES255'],
+          text: 'creative coding for DES255. a p5.js sketch runs bubble sort on a grid of circles and captures 6 key moments as letter-size risograph prints in blue and fluorescent pink.',
+          tags: ['p5.js', 'Risograph', 'DES255'],
           shots: [
             shot('initial state', photo('des255_riso_start.jpg', 850, 1100, 'Risograph print: shuffled blue and pink circles before the sort starts')),
+            shot('midway', photo('des255_riso_mid.jpg', 850, 1100, 'Risograph print: the sort midway through, with the largest pink circles already at the bottom')),
             shot('sorted', photo('des255_riso_sorted.jpg', 850, 1100, 'Risograph print: circles sorted from small blue to large pink')),
-            shot('hand-tracked grid', photo('des255_grid.jpg', 900, 900, 'A 24 by 24 grid of red, orange, and green squares of varying size')),
+          ],
+        },
+        {
+          id: 'six-prints',
+          title: 'bubble sort, six ways',
+          text: 'where the riso prints went next. for DES255 i drew bubble sort six ways, each made for a different kind of printing. every mark comes from the sort: streaks for the moves, arcs for the hops, a dot for each comparison, and rings for the swaps.',
+          tags: ['p5.js', 'Risograph', 'Pen Plotter', 'Large Format', 'DES255'],
+          shots: [
+            shot('risograph', photo('des255_print_riso.jpg', 1100, 1700, 'Rows of circles from small blue to large pink, with faded streaks behind them for every move of the sort')),
+            shot('pen plotter', photo('des255_print_plotter.jpg', 1100, 1700, 'Thin black arcs along a line of circles, one for each hop a circle made while sorting')),
+            shot('large format', photo('des255_print_alphabet.jpg', 1100, 1650, 'A shuffled alphabet sorting itself back to A to Z, one row per pass, in rainbow colors')),
+            shot('digital', photo('des255_print_digital.jpg', 1100, 1700, 'A triangle of colored dots, one row per pass and one dot per comparison')),
+            shot('scanner', photo('des255_print_scanner.jpg', 900, 1237, 'Scanned collage of cut-out number tiles in rows, black where a number moved, over a lined background')),
+            shot('riso + plotter', photo('des255_print_mixed.jpg', 1100, 1700, 'Blue to pink circles with thin black rings drawn over them, one set of rings per circle')),
+          ],
+        },
+        {
+          id: 'box-lid',
+          title: 'bubble sort box lid',
+          text: 'a box lid for DES255, drawn for the laser cutter. each circle is engraved, with a thin ring around it for every swap it was in, so the busiest ones look like tree rings. the second design engraves each pass of the sort a little lighter than the one before.',
+          tags: ['JavaScript', 'Illustrator', 'Laser Cutting', 'DES255'],
+          shots: [
+            shot('lid', photo('des255_lid.jpg', 1100, 1739, 'Line drawing of a box lid titled bubble sort, with twenty circles ringed like tree trunks')),
+            shot('second design', photo('des255_relief.jpg', 1100, 1700, 'Rows of circles going from shuffled to sorted, fading from black to light gray')),
+          ],
+        },
+        {
+          id: 'sketches',
+          title: 'hand-tracked sketches',
+          text: 'two p5.js sketches for DES255 that you control with your hand through a webcam. in the grid, squares grow under your hand, and pinching and twisting shifts their hue. everythingtome, based on a porter robinson concert visual, drops little <3s that you can pinch and drag around while you type.',
+          tags: ['p5.js', 'ml5.js', 'MediaPipe', 'Matter.js', 'DES255'],
+          link: { label: 'View Repository', href: 'https://github.com/macc14/everythingtome' },
+          shots: [
+            shot('grid', photo('des255_grid.jpg', 900, 900, 'A 24 by 24 grid of red, orange, and green squares of varying size')),
+            shot('everythingtome', photo('des255_hearts.jpg', 1280, 800, "The words hi, i'm mack! in glowing white on dark purple, with small <3s falling and piling up at the bottom")),
           ],
         },
         {
@@ -418,6 +463,18 @@ export const projects: { title: string; intro: string; categories: Category[] } 
             shot('december 25', photo('des208_christmas.jpg', 395, 512, 'Calendar study: december as a grid of triangles, december 25 enlarged')),
             shot('march 2026', photo('des208_march.jpg', 396, 512, 'Typographic calendar for march 2026')),
             shot('monogram', photo('des208_monogram.png', 776, 1200, 'Monogram exercise built from the letters m, s, and w')),
+          ],
+        },
+        {
+          id: 'process-book',
+          title: 'typography process book',
+          text: 'my work from DES208, laid out as one book in InDesign. next to the calendars and the poster, it has my initials set in helvetica, baskerville, and futura with their parts labeled, a résumé set from sample text, and studies of how leading, column width, and alignment change a paragraph.',
+          tags: ['InDesign', 'Typography', 'Layout', 'DES208'],
+          shots: [
+            shot('cover', photo('des208_book_cover.jpg', 800, 1035, 'Book cover: a circle, a square, and a triangle above the title Typography 1: Form')),
+            shot('type anatomy', photo('des208_book_anatomy.jpg', 800, 1035, 'The letters m, S, and w in three typefaces, with the stem, serif, and arm labeled in red')),
+            shot('résumé', photo('des208_book_resume.jpg', 800, 1035, 'A résumé for a made-up designer, set in two columns of small type')),
+            shot('paragraph study', photo('des208_book_paragraphs.jpg', 800, 1035, 'A text about Lollapalooza in two narrow, staggered columns of light type')),
           ],
         },
       ],

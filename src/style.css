@@ -471,6 +471,10 @@ main:has(.slides) { overflow-x: clip; } /* cards leave past the edge of the scre
   .slide h2 { font-size: 1.375rem; }
   .slide--text { align-content: center; font-size: 1.0625rem; }
   .strip { gap: 8px; }
+
+  /* five pictures or more would be stamps in one row, so they get rows of three */
+  .strip:has(> :nth-child(5)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; max-width: 420px; }
+  .strip:has(> :nth-child(5)) .zoom img { aspect-ratio: 2 / 3; object-fit: cover; }
 }
 
 /* ---- Sections: heading left, content right ---- */
